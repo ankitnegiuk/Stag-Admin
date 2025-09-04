@@ -1,0 +1,571 @@
+.baseclass {
+    background: #ffffff !important;
+    border-radius: 10px !important;
+}
+
+.error {
+    color: red;
+}
+
+.h2 {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 38px;
+    color: #b6996c;
+}
+
+.box-class {
+    display: flex;
+    justify-content: center;
+}
+
+input {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    /* font-size: 20px; */
+}
+
+select {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+}
+
+label {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+}
+
+.btn-dark {
+    border-radius: 10px;
+    margin-left: -12px;
+}
+
+.form-check-input {
+    border-radius: 0px;
+}
+
+.form-select {
+    background-color: #f7f9fb !important;
+    font-family: 'Lexend';
+    /* color: grey; */
+}
+
+.form-control {
+    background-color: #f7f9fb !important;
+}
+
+.box {
+    border: 1px solid #d6dbe7;
+    border-radius: 4px;
+}
+
+.smallBox {
+    border: 1px solid #d6dbe7;
+    border-radius: 5px;
+}
+
+.customCard {
+    background-color: black;
+    max-width: 300px;
+    /* margin-left: 322px; */
+    height: 184px;
+    border-radius: 10px;
+    position: relative;
+    padding: 15px;
+}
+
+.ImpersonalClass {
+    display: none;
+}
+
+/* ::-webkit-input-placeholder {
+    font-family: "Lexend";
+    color: #000000;
+  } */
+
+option {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    color: #212529;
+    font-size: 16px;
+}
+
+select {
+    font-size: 16px;
+}
+
+.name {
+    color: white;
+    position: absolute;
+}
+
+.name1 {
+    top: 0%;
+    left: 52%;
+    transform: translate(-183%, 66%);
+    text-align: -webkit-left;
+}
+
+.name2 {
+    top: 0%;
+    left: 50%;
+    transform: translate(-50%, 66%);
+}
+
+.name3 {
+    top: 0%;
+    right: 0%;
+    transform: translate(-26%, 66%);
+}
+
+.name4 {
+    top: 51%;
+    left: 0%;
+    transform: translate(20%, -50%);
+}
+
+.name5 {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.name6 {
+    top: 51%;
+    right: 0%;
+    transform: translate(-26%, -50%);
+}
+
+.name7 {
+    bottom: 0%;
+    left: 0%;
+    transform: translate(20%, -66%);
+}
+
+.name8 {
+    bottom: 0%;
+    left: 50%;
+    transform: translate(-50%, -66%);
+}
+
+.name9 {
+    bottom: 0%;
+    right: 0%;
+    transform: translate(-26%, -66%);
+}
+
+
+.logo {
+    position: absolute;
+}
+
+.logo1 {
+    top: -1%;
+    left: 66%;
+    transform: translate(-183%, 66%);
+    text-align: -webkit-left;
+}
+
+.logo2 {
+    top: -1%;
+    left: 50%;
+    transform: translate(-50%, 66%);
+}
+
+.logo3 {
+    top: -1%;
+    right: -21%;
+    transform: translate(-80%, 66%);
+}
+
+.logo4 {
+    top: 50%;
+    left: -1%;
+    transform: translate(20%, -50%);
+}
+
+.logo5 {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.logo6 {
+    top: 50%;
+    right: -3%;
+    transform: translate(-26%, -50%);
+}
+
+.logo7 {
+    bottom: 5%;
+    transform: translate(20%, -50%);
+    left: -1%;
+}
+
+.logo8 {
+    bottom: 5%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.logo9 {
+    bottom: 5%;
+    right: -2%;
+    transform: translate(-26%, -50%);
+}
+
+.nfc {
+    position: absolute;
+}
+
+.nfc1 {
+    top: 0%;
+    left: 20%;
+    transform: translate(-183%, 66%);
+    text-align: -webkit-left;
+}
+
+.nfc2 {
+    top: 0%;
+    left: 50%;
+    transform: translate(-50%, 66%);
+}
+
+.nfc3 {
+    top: 0%;
+    right: 2%;
+    transform: translate(-80%, 66%);
+}
+
+.nfc4 {
+    top: 50%;
+    left: 8%;
+    transform: translate(20%, -50%);
+}
+
+.nfc5 {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.nfc6 {
+    top: 50%;
+    right: 5%;
+    transform: translate(-26%, -50%);
+}
+
+.nfc7 {
+    bottom: 3%;
+    left: 8%;
+    transform: translate(20%, -50%);
+}
+
+.nfc8 {
+    bottom: 3%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.nfc9 {
+    bottom: 3%;
+    right: 5%;
+    transform: translate(-26%, -50%);
+}
+
+.qr {
+    position: absolute;
+}
+
+.qr1 {
+    top: -11%;
+    left: 39%;
+    transform: translate(-183%, 66%);
+    margin-top: 8px;
+    text-align: -webkit-left;
+}
+
+.qr2 {
+    top: -11%;
+    left: 50%;
+    transform: translate(-50%, 66%);
+    margin-top: 8px;
+}
+
+.qr3 {
+    top: -11%;
+    right: -8%;
+    transform: translate(-80%, 66%);
+    margin-top: 8px;
+}
+
+.qr4 {
+    top: 50%;
+    left: 2%;
+    transform: translate(20%, -50%);
+}
+
+.qr5 {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.qr6 {
+    top: 50%;
+    right: 2%;
+    transform: translate(-26%, -50%);
+}
+
+.qr7 {
+    bottom: -5%;
+    left: 2%;
+    transform: translate(20%, -50%);
+}
+
+.qr8 {
+    bottom: -5%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.qr9 {
+    bottom: -5%;
+    right: 3%;
+    transform: translate(-26%, -50%);
+}
+
+.date {
+    vertical-align: middle !important;
+}
+
+.outerbox {
+    float: right;
+    width: 100%;
+}
+
+.datePicker1 {
+    position: relative;
+    margin-top: 8px;
+    height: 35px;
+    font-size: 15px;
+    border-radius: 8px;
+    z-index: 1;
+    border: 1px solid rgb(216, 214, 214);
+    border-color: #e4dfdf;
+    border-radius: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background-color: white !important;
+    max-width: 60rem !important;
+    width: -webkit-fill-available;
+}
+
+.dateIcon {
+    float: right;
+    margin-top: -12px;
+    margin-right: -268px;
+}
+
+@media screen and (min-width: 00px) and (max-width: 322px) {
+    .name1 {
+        left: 60%;
+        transform: translate(-135%, 66%);
+    }
+
+    .qr1 {
+        /* left: 44%; */
+        transform: translate(-135%, 66%);
+    }
+
+    .logo1 {
+        left: 85%;
+        transform: translate(-135%, 66%);
+    }
+
+    .logo3 {
+        right: -46%;
+    }
+
+    .logo4 {
+        left: -10%;
+    }
+
+    .logo6 {
+        right: -12%;
+    }
+
+    .logo7 {
+        left: -10%;
+    }
+
+    .logo9 {
+        right: -12%;
+    }
+
+    .nfc1 {
+        transform: translate(-135%, 66%);
+    }
+}
+
+@media screen and (min-width: 323px) and (max-width: 344px) {
+    .name1 {
+        left: 54%;
+        transform: translate(-135%, 66%);
+    }
+
+    .qr1 {
+        /* left: 46%; */
+        transform: translate(-135%, 66%);
+    }
+
+    .logo1 {
+        /* left: 46%; */
+        transform: translate(-135%, 66%);
+    }
+
+    .nfc1 {
+        transform: translate(-135%, 66%);
+    }
+}
+
+@media screen and (min-width: 345px) and (max-width: 365px) {
+    .name1 {
+        left: 48%;
+        transform: translate(-135%, 66%);
+    }
+
+    .qr1 {
+        /* left: 48%; */
+        transform: translate(-135%, 66%);
+    }
+
+    .logo1 {
+        left: 60%;
+        transform: translate(-135%, 66%);
+    }
+
+    .logo3 {
+        right: -24%;
+    }
+
+    .nfc1 {
+        transform: translate(-135%, 66%);
+    }
+}
+
+@media screen and (min-width: 366px) and (max-width: 382px) {
+    .name1 {
+        left: 46%;
+        transform: translate(-135%, 66%);
+    }
+
+    .qr1 {
+        left: 36%;
+        transform: translate(-135%, 66%);
+    }
+
+    .logo1 {
+        left: 46%;
+        transform: translate(-135%, 66%);
+    }
+
+    .nfc1 {
+        left: 46%;
+        transform: translate(-135%, 66%);
+    }
+}
+
+@media screen and (min-width: 383px) and (max-width: 400px) {
+    .name1 {
+        /* left: 42%; */
+        transform: translate(-135%, 66%);
+    }
+
+    .qr1 {
+        /* left: 34%; */
+        transform: translate(-135%, 66%);
+    }
+
+    .logo1 {
+        /* left: 46%; */
+        transform: translate(-135%, 66%);
+    }
+
+    .nfc1 {
+        /* left: 46%; */
+        transform: translate(-135%, 66%);
+    }
+}
+
+@media screen and (min-width: 401px) and (max-width: 432px) {
+    .name1 {
+        left: 42%;
+        transform: translate(-135%, 66%);
+    }
+
+    .qr1 {
+        left: 34%;
+        transform: translate(-135%, 66%);
+    }
+
+    .logo1 {
+        left: 49%;
+        transform: translate(-135%, 66%);
+    }
+
+    .nfc1 {
+        transform: translate(-135%, 66%);
+    }
+}
+
+@media screen and (min-width: 576px) and (max-width: 768px) {
+
+    .logo1 {
+        transform: translate(-135%, 66%);
+    }
+
+    .logo3 {
+        right: -40%;
+    }
+}
+
+@media screen and (min-width: 671px) and (max-width: 768px) {
+
+    .logo1 {
+        left: 49%;
+    }
+
+}
+
+@media screen and (min-width: 628px) and (max-width: 670px) {
+
+    .logo1 {
+        left: 52%;
+    }
+
+}
+
+@media screen and (min-width: 600px) and (max-width: 628px) {
+
+    .logo1 {
+        left: 53%;
+    }
+
+}
+
+@media screen and (min-width: 576px) and (max-width: 599px) {
+
+    .logo1 {
+        left: 58%;
+    }
+
+}

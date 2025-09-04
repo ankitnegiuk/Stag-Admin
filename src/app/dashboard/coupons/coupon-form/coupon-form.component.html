@@ -1,0 +1,102 @@
+<div class="baseclass ">
+    <div class="row p-4">
+        <div class="col-lg-6 col-md-6 col-sm-5 col-10">
+            <h2 class="h2" *ngIf="Editing==false">Add Coupon</h2>
+            <h2 class="h2" *ngIf="Editing==true">Edit Coupon</h2>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-1 text-end"></div>
+        <div class="col-lg-2 col-md-2 col-sm-3 col-2 mb-4 text-end">
+            <button class="btn btn-dark px-4 py-2" (click)="submit()">Done</button>
+        </div>
+    </div>
+    <hr style="border: 2px solid #D6DBE7;">
+    <div class="p-4">
+        <form [formGroup]="couponForm">
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label for="form-label" class="mb-3">Coupon Title</label>
+                    <input type="text" formControlName="couponTitle" class="form-control">
+                    <div *ngIf="submitted && f['couponTitle'].errors" class="error">
+                        <div *ngIf="f['couponTitle'].errors['required']">Coupon Title is required</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <label for="form-label" class="mb-3">Coupon Code</label>
+                    <input type="text" formControlName="couponCode" class="form-control">
+                    <div *ngIf="submitted && f['couponCode'].errors" class="error">
+                        <div *ngIf="f['couponCode'].errors['required']">Coupon Code is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 mb-2">
+                    <label for="form-label" class="mb-3">Coupon Description</label>
+                    <textarea type="text" formControlName="description" class="form-control" rows="6"
+                        placeholder="Enter Description"></textarea>
+                    <div *ngIf="submitted && f['description'].errors" class="error">
+                        <div *ngIf="f['description'].errors['required']">Description is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">Coupon Type</label>
+                    <select class="form-select" #discountType formControlName="couponType"
+                        (click)="onDiscountTypeClick(discountType.value)">
+                        <option value="FLAT">FLAT</option>
+                        <option value="PERCENTAGE">PERCENTAGE (%)</option>
+
+                    </select>
+                    <div *ngIf="submitted && f['couponType'].errors" class="error">
+                        <div *ngIf="f['couponType'].errors['required']">Coupon Type is required</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">Action</label>
+                    <select class="form-select" formControlName="action">
+                        <option value="1">Active</option>
+                        <option value="2">Inactive</option>
+                    </select>
+                    <div *ngIf="submitted && f['action'].errors" class="error">
+                        <div *ngIf="f['action'].errors['required']">Action is required</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label for="form-label" class="mb-3">Discount</label>
+                    <input type="number" formControlName="discount" class="form-control" placeholder="Enter Discount">
+                    <div *ngIf="submitted && f['discount'].errors" class="error">
+                        <div *ngIf="f['discount'].errors['required']">Discount is required</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <label for="form-label" class="mb-3">Valid Till (Optional)</label>
+
+                    <input nbInput placeholder="Pick Date" [nbDatepicker]="dateTimePicker" #ApppointmentDatepicker
+                        readonly formControlName="validtill" style="
+                            border-color: #e4dfdf;
+                            background-color: #f7f9fb !important;
+                            border: 1px solid #ced4da;
+                            padding: 0.375rem 0.75rem;
+                            border-radius: 0.25rem;
+                            max-width: 100rem !important;
+                            width: -webkit-fill-available;
+                        " />
+                    <nb-datepicker #dateTimePicker></nb-datepicker>
+                    <div *ngIf="submitted && f['validtill'].errors" class="error">
+                        <div *ngIf="f['validtill'].errors['required']">Valid Till is required</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" [fullScreen]="true" color="white" type="ball-circus"
+    [fullScreen]="true">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>

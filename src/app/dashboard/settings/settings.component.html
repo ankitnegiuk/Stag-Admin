@@ -1,0 +1,104 @@
+<div class="baseclass">
+    <div class="row p-4">
+        <div class="col-lg-6 col-md-8 col-sm-6 col-8">
+            <h2 class="h2">Shipping Details</h2>
+        </div>
+        <!-- <div class="col-lg-4 col-md-4 col-sm-4 col-1 text-end"></div> -->
+        <!-- <div class=" topbtn col-lg-6 col-md-4 col-sm-6 col-4 mb-6 text-end">
+            <button class="btn btn-dark px-4 py-2" (click)="onSubmit();">Done</button>
+        </div> -->
+    </div>
+    <hr style="border: 2px solid #d6dbe7" />
+
+    <div class="p-4">
+        <form [formGroup]="shippingForm">
+            <div class="row">
+                <div class="col-sm-3 mb-3">
+                    <label class="form-label">Country Name</label>
+                    <input type="text" formControlName="country" class="form-control" />
+                    <div *ngIf="submitted && f['country'].errors" class="error">
+                        <div *ngIf="f['country'].errors['required']">
+                            Country name is required
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="col-sm-3 mb-3">
+                    <label class="form-label">Currency</label>
+                    <input type="text" formControlName="currency" class="form-control" />
+                    <div *ngIf="submitted && f['currency'].errors" class="error">
+                        <div *ngIf="f['currency'].errors['required']">
+                            Currency is required
+                        </div>
+                    </div>
+                </div> -->
+                <div class="col-sm-3 mb-3">
+                    <label class="form-label">Shipping Price in EURO </label>
+                    <input type="number" formControlName="price" class="form-control" />
+                    <div *ngIf="submitted && f['price'].errors" class="error">
+                        <div *ngIf="f['price'].errors['required']">
+                            Shipping Price is required
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 mb-3">
+                    <label class="form-label">Shipping Price in PLN</label>
+                    <input type="number" formControlName="plnPrice" class="form-control" />
+                    <div *ngIf="submitted && f['plnPrice'].errors" class="error">
+                        <div *ngIf="f['plnPrice'].errors['required']">
+                            Shipping Price in PLN is required
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 mb-3">
+                    <label class="form-label">Shipping Price in USD</label>
+                    <input type="number" formControlName="usdPrice" class="form-control" />
+                    <div *ngIf="submitted && f['usdPrice'].errors" class="error">
+                        <div *ngIf="f['usdPrice'].errors['required']">
+                            Shipping Price in USD is required
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12 text-end mt-4">
+                    <button *ngIf="!update" class="btn btn-dark addUpdateBtn py-2" (click)="addData();">Add</button>
+                    <button *ngIf="update" class="btn btn-dark addUpdateBtn py-2" (click)="updateData();">Update</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <hr style="border: 2px solid #d6dbe7" />
+    <div class="row p-5 table-responsive" style="overflow: auto">
+        <table class="table">
+            <thead style="text-align: -webkit-center">
+                <tr>
+                    <th scope="col">Country Name</th>
+                    <!-- <th scope="col">Currency</th> -->
+                    <th scope="col">Shipping Price (Euro)</th>
+                    <th scope="col">Shipping Price (PLN)</th>
+                    <th scope="col">Shipping Price (USD)</th>
+                    <th scope="col">Edit</th>
+                </tr>
+            </thead>
+            <tbody style="text-align: -webkit-center">
+                <tr *ngFor="let item of countryCharges">
+                    <td>{{item.country}}</td>
+                    <!-- <td>{{item.currency}}</td> -->
+                    <td>{{item.euroCharges}}</td>
+                    <td *ngIf="item.plnCharges">{{ item?.plnCharges }}</td>
+                    <td *ngIf="!item.plnCharges"> </td>
+                    <td *ngIf="item.usdCharges">{{ item?.usdCharges }}</td>
+                    <td *ngIf="!item.usdCharges"> </td>
+                  
+                    <td class="point" (click)="edit(item._id)"><i class="fas fa-pen"></i></td>
+                </tr>
+                <div *ngIf="!countryCharges?.length" class="text-center">No Record Found</div>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" [fullScreen]="true" color="white" type="ball-circus" [fullScreen]="true">
+    <p style="color: white">Loading...</p>
+</ngx-spinner>

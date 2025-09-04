@@ -1,0 +1,123 @@
+.baseclass {
+    background: #ffffff !important;
+    border-radius: 10px !important;
+}
+
+.h2 {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 38px;
+    color: #b6996c;
+}
+
+.edit {
+    padding-left: 0
+}
+
+.form-control {
+    background-color: #f7f9fb !important;
+}
+
+input {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+}
+
+.form-select {
+    background-color: #f7f9fb !important;
+}
+
+table,
+th,
+td {
+    border: 1px solid #d6dbe7 !important;
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 25px;
+    /* identical to box height */
+    letter-spacing: 0.03em;
+}
+
+.center {
+    margin: auto !important;
+}
+
+.text-left {
+    text-align: left !important;
+}
+
+.cardImg {
+    width: 128px;
+    height: 77px;
+}
+
+.dropdown-toggle {
+    border-color: #d6dbe7;
+    background-color: white;
+    color: black;
+}
+
+p {
+    font-family: 'Lexend';
+    font-size: 16px;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 1px;
+}
+
+
+.tabletype {
+    text-align: left;
+}
+
+td th p {
+    font-family: 'Lexend';
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 23px;
+    letter-spacing: 0em;
+    text-align: center;
+}
+
+.inputclass {}
+
+.otpRequestBtn {
+    padding: 9px 12px;
+    width: 111px;
+    background-color: #b6996c;
+    border: 0px;
+    text-align: center;
+    color: white;
+    border-radius: 5px;
+}
+
+.btn-primary {
+    background-color: #b6996c!important;
+    border: 0px!important;
+    width: 117px!important;
+}
+
+.addBtn {
+    background-color: #b6996c;
+    border-radius: 10px;
+    border: 0px;
+    text-decoration: none;
+    color: white;
+    padding: 11px 27px;
+    font-family: "Lexend";
+    font-size: 15px;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+@media screen and (min-width: 992px) {
+    .inputclass {
+        padding-right: 0;
+        padding-left: 24px;
+    }
+}

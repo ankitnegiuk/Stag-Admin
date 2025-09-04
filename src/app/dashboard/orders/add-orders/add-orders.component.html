@@ -1,0 +1,791 @@
+<div class="baseclass">
+    <div class="row p-4">
+        <div class="col-lg-6 col-md-8 col-sm-8 col-12">
+            <h2 class="h2">Add Orders</h2>
+        </div>
+        <div class="col-lg-4 col-md-2 col-sm-4 text-end"></div>
+        <div class="col-lg-2 col-md-2 col-sm-3 col-5 mb-4 text-end">
+            <button class="btn btn-dark px-4 py-2" (click)="submit()">Done</button>
+        </div>
+    </div>
+    <hr style="border: 2px solid #d6dbe7" />
+    <!-- <ng-select [items]="cities" bindLabel="name" placeholder="Select city" [(ngModel)]="selectedCity" labelForId="city">
+    </ng-select> -->
+    <div class="p-4">
+        <form [formGroup]="OrderForm">
+            <div class="row">
+
+                <div class="col-sm-12 mb-3">
+                    <label class="form-label">Card Type</label>
+                    <select class="form-select" formControlName="card" (change)="getcards()">
+                        <option value="" selected>Select Card</option>
+                        <option value="3">Impersonal Card</option>
+                        <option value="4">Personal Card</option>
+                    </select>
+                    <div *ngIf="submitted && f['card'].errors" class="error">
+                        <div *ngIf="f['card'].errors['required']">
+                            Card Type is required
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12 mb-3">
+                    <label class="form-label">Currency</label>
+                    <select class="form-select" #currency formControlName="currency"
+                        (change)="SelectCurrency(currency.value)">
+                        <!-- <option value="" selected>Select Currency</option> -->
+
+                        <option *ngFor="let option of currencyArray; let i = index" [value]="option">
+                            {{option}}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-sm-12 mb-3">
+                    <label class="form-label">Product Name</label>
+                    <select class="form-select" #any1 formControlName="cardType" (change)="SelectCard(any1.value)">
+                        <option value="" selected>Select Product Name</option>
+                        <option *ngFor="let option of cardTypeOptions" [value]="option._id ">
+                            {{option.heading}}
+                        </option>
+                    </select>
+                    <div *ngIf="submitted && f['cardType'].errors" class="error">
+                        <div *ngIf="f['cardType'].errors['required']">
+                            Product Name is required
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12 mb-3">
+                    <label class="form-label">Select Owner</label>
+
+
+                    <ng-select [items]="firstNameandLastName" formControlName="Owners" class="owneridAddOrder" bindLabel="name"
+                        name="Owners" labelForId="city" (change)="SelectOwner()">
+                    </ng-select>
+
+                    <div *ngIf="submitted && f['Owners'].errors" class="error">
+                        <div *ngIf="f['Owners'].errors['required']">Owner is required</div>
+                    </div>
+
+                </div>
+                <div class="col-sm-12 mb-3">
+                    <label class="form-label">Shipping Address Name</label>
+                    <input type="text" formControlName="yourName" class="form-control" />
+                    <div *ngIf="submitted && f['yourName'].errors" class="error">
+                        <div *ngIf="f['yourName'].errors['required']">Name is required</div>
+                    </div>
+                </div>
+                <div class="col-sm-12 mb-3">
+                    <label class="form-label"> Shipping Address E-Mail</label>
+                    <input type="text" formControlName="email" class="form-control" email />
+                    <div *ngIf="submitted && f['email'].errors" class="error">
+                        <div *ngIf="f['email'].errors['required']">Shipping Address E-Mail is required</div>
+                        <div *ngIf="f['email'].errors['pattern']">Shipping Address E-Mail is invalid</div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 mb-3">
+                    <label class="form-label">Shipping Address</label>
+                    <input type="text" formControlName="address" class="form-control" />
+                    <div *ngIf="submitted && f['address'].errors" class="error">
+                        <div *ngIf="f['address'].errors['required']">
+                            Shipping Address is required
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">Country</label>
+                    <input type="text" formControlName="country" class="form-control" />
+                    <div *ngIf="submitted && f['country'].errors" class="error">
+                        <div *ngIf="f['country'].errors['required']">
+                            Country is required
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">Company (Optional)</label>
+                    <input type="text" formControlName="company" class="form-control" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">Apartment (Optional)</label>
+                    <input type="text" formControlName="apartment" class="form-control" />
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">City</label>
+                    <input type="text" formControlName="city" class="form-control" />
+                    <div *ngIf="submitted && f['city'].errors" class="error">
+                        <div *ngIf="f['city'].errors['required']">
+                            City is required
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">Postal Code</label>
+                    <input type="text" formControlName="postalCode" class="form-control" />
+                    <div *ngIf="submitted && f['postalCode'].errors" class="error">
+                        <div *ngIf="f['postalCode'].errors['required']">
+                            Postal Code is required
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">Shipping Method</label>
+                    <select class="form-select" #any formControlName="ShippingMethod">
+                        <option value="">Select Shipping Method</option>
+                        <option *ngFor="let option of ShippingArray" [value]="option">
+                            {{option}}
+                        </option>
+                    </select>
+
+                    <div *ngIf="submitted && f['ShippingMethod'].errors" class="error">
+                        <div *ngIf="f['ShippingMethod'].errors['required']">
+                            Shipping Method is required
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 mb-3">
+                    <label class="form-label">VAT Registration Number (Optional)</label>
+                    <input type="text" formControlName="VAT" class="form-control" />
+                </div>
+            </div>
+            <div class="row">
+
+                <div *ngIf="showQuantity" class="col-sm-6 mb-3">
+                    <label class="form-label">Quantity</label>
+                    <input type="number" [min]="0" #value1 formControlName="quantity" class="form-control"
+                        (change)="changetotalprice1(value1.value)" />
+                    <div *ngIf="submitted && f['quantity'].errors" class="error">
+                        <div *ngIf="f['quantity'].errors['required']">
+                            Quantity is required
+                        </div>
+                        <div *ngIf="f['quantity'].errors['min']">
+                            Quantity should atleast be 1.
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngIf="cardDetails?.cardType == 4" class="col-sm-6 mb-3">
+                    <label class="form-label">Upload Excel</label>
+                    <input type="text" readonly class="form-control" formControlName='excelName' data-bs-toggle="modal"
+                        data-bs-target="#staticBackdrop">
+                </div>
+
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">Shipping Price</label>
+                    <input type="number" [min]="0" #value formControlName="price" (keyup)="checkValidPrice()"
+                        class="form-control" (change)="changetotalprice(value.value)" />
+                </div>
+            </div>
+        </form>
+        <div class="row">
+            <div class="col-sm-12 mb-3">
+                <label class="form-label">TOTAL PRICE ({{currencyName}})</label>
+                <input type="number" [(ngModel)]="totalprice" class="form-control" />
+            </div>
+            <!-- <div class="col-sm-6 mb-3" *ngIf="showFrontQRPersonal || showBackQRPersonal">
+                <label class="form-label">Cardholder Email</label>
+                <input type="text" [(ngModel)]="cardHolderEmail" (blur)="changeCardHolderEmail()" class="form-control" />
+            </div> -->
+        </div>
+        <!-- orders card design -->
+        <div class="row" *ngIf="cardDetails">
+            <div class="content col-lg-6 col-md-12 col-sm-12 col-xl-6" id="htmlData1" style="margin-top: 20px">
+                <!-- front card design-->
+                <div *ngIf="side == 1">
+                    <div class="customCard3" *ngIf="!showCustom" [ngStyle]="{'background-color':frontCardColor}"
+                        style="margin-bottom: 20px">
+
+
+
+                        <div class="top1" *ngFor="let i of [1, 2, 3]" [ngClass]="getOuterClass(i)">
+
+                            <div class="qr" *ngIf="CheckPosition(i, 'QRPosition', cardDetails) && showFrontQR"
+                                [ngClass]="CheckPosition(i, 'QRPosition', cardDetails)">
+                                <img *ngIf="cardDetails.cardType == 4" src="assets/images/buy now/qr.png" width="56px"
+                                    alt="" [ngClass]="{'qrBtm':i == 3}" />
+                            </div>
+
+                            <!-- ******************Changes For impersonal Qr Code****************** -->
+
+                            <!-- <div class="Qr5" *ngIf="showFrontQRPersonal == true && i == 2">
+                                <img *ngIf="cardDetails.cardType == 3" src="assets/images/buy now/qr.png" width="46px" alt="" [ngStyle]="{'margin-left':frontQRMarginLeft,'margin-right':frontMarginRight,'margin-top':frontQRMarginTop,'margin-bottom':frontMarginBottom}" />
+                            </div> -->
+
+                            <!-- ****************************************************************** -->
+
+                            <div *ngIf="CheckPosition(i, 'namePosition', cardDetails) && cardDetails.cardType == 4"
+                                [ngClass]="CheckPosition(i, 'namePosition', cardDetails)">
+                                <span [ngStyle]="{'color':nfcStaticColor,'font-family': selectedFont }"
+                                    [ngClass]="{'name':i == 3}">Your Name</span>
+                            </div>
+
+                            <div class="nfc" *ngIf="showNFC && CheckPosition(i, 'nfcPosition', cardDetails)"
+                                [ngClass]="CheckPosition(i, 'nfcPosition', cardDetails)">
+                                <svg width="30" height="30" viewBox="0 0 46 46" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg" [ngClass]="{
+                                    nfc1: cardDetails.nfcPosition == 'topLeft',
+                                    nfc3: cardDetails.nfcPosition == 'topRight',
+                                    nfc7: cardDetails.nfcPosition == 'bottomLeft',
+                                    nfc9: cardDetails.nfcPosition == 'bottomRight'
+                                }">
+                                    <path d="M13 18C15.5 20.5 15.8 25.7 13 28.5" stroke="black"
+                                        [style.stroke]="nfcStaticColor" stroke-width="3" stroke-linecap="round" />
+                                    <path d="M18 15C21.7706 18.8095 22.223 26.7333 18 31" stroke="black"
+                                        [style.stroke]="nfcStaticColor" stroke-width="3" stroke-linecap="round" />
+                                    <path d="M23 13C28.0274 18 28.6307 28.4 23 34" stroke="black"
+                                        [style.stroke]="nfcStaticColor" stroke-width="3" stroke-linecap="round" />
+                                    <path d="M28 10C34.2843 16.1905 35.0384 29.0667 28 36" stroke="black"
+                                        [style.stroke]="nfcStaticColor" stroke-width="3" stroke-linecap="round" />
+                                </svg>
+                            </div>
+
+                            <div class="" *ngIf="CheckPositionLogo(i, 'logoPosition', cardDetails)"
+                                [ngClass]="CheckPositionLogo(i, 'logoPosition', cardDetails)">
+                                <img *ngIf="!showClose" [src]="stagCardFrontLogoUrl"
+                                    [ngClass]="{ vabtm: i == 3,'center':cardDetails.logoPosition == 'midCenter','logopos':logoPos && i == 3,'logopos2':logoPos2 && i == 3}"
+                                    [ngStyle]="{'max-width':logoSize}" />
+                                <img *ngIf="showClose" [src]="customLogo"
+                                    [ngClass]="{ vabtm: i == 3,'center':cardDetails.logoPosition == 'midCenter','logopos':logoPos  && i == 3,'logopos2':logoPos2 && i == 3}"
+                                    [ngStyle]="{'max-width':logoSize3,'max-height':logoSize4,'margin-left':frontMarginLeft,'margin-right':frontMarginRight,'margin-top':frontMarginTop,'margin-bottom':frontMarginBottom}" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div *ngIf="showCustom">
+                        <div class="customCard4" style="margin-bottom: 20px">
+                            <div class="Qr5 overwrite" *ngIf="showFrontQRPersonal == true">
+                                <img *ngIf="cardDetails.cardType == 4" src="assets/images/buy now/qr.png" width="56px"
+                                    alt=""
+                                    [ngStyle]="{'margin-left':frontQRMarginLeft,'margin-top':frontQRMarginTop}" />
+                            </div>
+                            <img [src]="customCardUrl" style="width: 100%; height: 100%; border-radius: 7px" alt="" />
+                        </div>
+                    </div>
+
+                    <!-- front card QR Positions -->
+                    <div class="row">
+                        <p *ngIf="showFrontQRPersonal && showCustom" class="bottomheading mt-4 mb-3"
+                            style="margin-right: 12px;">Qr Direction
+                        </p>
+
+                        <div class="row" *ngIf="showFrontQRPersonal && showCustom">
+                            <div class="col-6">
+                                <label>Move Vertically ({{frontQRMarginTop}})</label>
+                                <input type="range" [(ngModel)]="frontQRMarginTop"
+                                    (ngModelChange)="moveQRTop(frontQRMarginTop)" min="-120" max="120"
+                                    class="form-range custom-range">
+                            </div>
+                            <div class="col-6">
+                                <label>Move Horizontally ({{frontQRMarginLeft}})</label>
+                                <input type="range" [(ngModel)]="frontQRMarginLeft"
+                                    (ngModelChange)="moveQRLeft(frontQRMarginLeft)" min="-145" max="233"
+                                    class="form-range custom-range">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- back card -->
+                <div *ngIf="side == 2">
+                    <div class="customCard3" [ngStyle]="{'background-color':backCardColor}" *ngIf="!showCustomBack"
+                        style="margin-bottom: 20px">
+                        <!-- for impersonal  card -->
+                        <div class="logo5" *ngIf="!showBackQR">
+                            <img *ngIf="!showBackClose && showLogo" [src]="stagCardBackLogoUrl"
+                                [ngClass]="{'center':cardDetails.logoPosition == 'midCenter'}"
+                                [ngStyle]="{'max-width':logoSizeBack}" />
+                            <img *ngIf="showBackClose && showLogo" [src]="customLogoBack"
+                                [ngClass]="{'center':cardDetails.logoPosition == 'midCenter'}"
+                                [ngStyle]="{'max-width':logoSize5,'max-height':logoSize6}" />
+                        </div>
+
+                        <!-- ******************Changes For impersonal Qr Code****************** -->
+
+                        <!-- <div class="Qr5" *ngIf="showBackQRPersonal == true && cardDetails.cardType == 3 && !showFrontQRPersonal">
+                            <img *ngIf="cardDetails.cardType == 3" src="assets/images/buy now/qr.png" width="46px" alt="" [ngStyle]="{'margin-left':backQRMarginLeft,'margin-bottom':backQRMarginTop}" />
+                        </div> -->
+
+                        <!-- ****************************************************************** -->
+
+
+                        <!-- for personal  card when front side is custom design then we add qr with logo in back -->
+                        <div class="" *ngIf="showBackQR">
+                            <div *ngIf="showLogo">
+                                <div class="top1">
+                                    <img style="float: left;" class="" src="assets/images/buy now/qr.png" alt=""
+                                        width="56px">
+                                </div>
+                                <div class="top1"></div>
+                                <div class="top1" style="line-height: 68px;">
+                                    <div *ngIf="showLogo" style="float: right;">
+                                        <div *ngIf="(!showBackClose && !customCardUrlBack) || !showBackClose" class="">
+                                            <img class="cover" [ngStyle]="{'max-width':logoSizeBack}"
+                                                [src]="stagCardBackLogoUrl">
+                                        </div>
+                                        <div *ngIf="showBackClose" class=""><img [src]="customLogoBack" class="cover"
+                                                [ngStyle]="{'max-width':logoSize5,'max-height':logoSize6,'right':backRight,'bottom':backBottom}"
+                                                [ngClass]="{'logopos':showBackClose}" alt=""></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- for personal card when logo is deleted -->
+                            <div *ngIf="!showLogo">
+                                <div class="top1"></div>
+                                <div class="top1"><img class="logo5" src="assets/images/buy now/qr.png" alt=""
+                                        width="56px"></div>
+                                <div class="top1"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- for impersonal custom card design with qr -->
+                    <div *ngIf="showCustomBack">
+                        <div class="customCard4">
+                            <div class="Qr5 overwrite" *ngIf="showBackQRPersonal && !showFrontQRPersonal">
+                                <img *ngIf="cardDetails.cardType == 4" src="assets/images/buy now/qr.png" width="56px"
+                                    alt="" [ngStyle]="{'margin-left':backQRMarginLeft,'margin-top':backQRMarginTop}" />
+                            </div>
+                            <img [src]="customCardUrlBack" style="width: 100%; height: 100%; border-radius: 7px"
+                                alt="" />
+                        </div>
+                    </div>
+
+                    <div class="row" *ngIf="showCustomBack">
+                        <p *ngIf="showBackQRPersonal && !showFrontQRPersonal" class="bottomheading mt-4 mb-3"
+                            style="margin-right: 12px;">Qr Direction
+                        </p>
+
+                        <div class="row" *ngIf="showBackQRPersonal && !showFrontQRPersonal">
+                            <div class="col-6">
+                                <label>Move Vertically ({{backQRMarginTop}})</label>
+                                <input type="range" [(ngModel)]="backQRMarginTop"
+                                    (ngModelChange)="moveQRTop(backQRMarginTop)" min="-120" max="120"
+                                    class="form-range custom-range">
+                            </div>
+                            <div class="col-6">
+                                <label>Move Horizontally ({{backQRMarginLeft}})</label>
+                                <input type="range" [(ngModel)]="backQRMarginLeft"
+                                    (ngModelChange)="moveQRLeft(backQRMarginLeft)" min="-145" max="233"
+                                    class="form-range custom-range">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-md-12 col-sm-12 col-lg-6">
+                <div class="row mb-2 mt-4 justify-content-evenly">
+                    <div class="col-sm-4 text-center mb-3" [ngClass]="{'borderBtm':side == 1}">
+                        <span class="fw-bold" style="cursor: pointer;" (click)="flipCard(1)">Front Side</span>
+                    </div>
+                    <div class="col-sm-4 text-center mb-3" [ngClass]="{'borderBtm':side == 2}">
+                        <span class="fw-bold" style="cursor: pointer;" (click)="flipCard(2)">Back Side</span>
+                    </div>
+                </div>
+                <!-- front card options -->
+                <div *ngIf="side == 1" class="row">
+                    <div class="row mb-4"
+                        *ngIf="(!showCustom && cardDetails?.cardType == 4) || (!showCustom && cardDetails?.cardType == 3 && showNFC)">
+                        <p class="bottomheading" style="margin-right: 12px;">Select NFC Logo And Text Color</p>
+                        <div class="col-2">
+                            <input [(ngModel)]="nfcStaticColor" style="cursor: pointer;" type="color"
+                                class="form-control">
+                        </div>
+                    </div>
+                    <div class="row mb-4" *ngIf="!showCustom">
+                        <p class="bottomheading" style="margin-right: 12px;">Select Card Color</p>
+                        <div class="col-2">
+                            <input [(ngModel)]="frontCardColor" style="cursor: pointer;" type="color"
+                                class="form-control">
+                        </div>
+                    </div>
+                    <div class="row mb-4 ms-1" *ngIf="!showCustom">
+                        <span class="dot dot1 me-2" (click)="changeCardColor('dot1')"></span>
+                        <span class="dot dot2 me-2" (click)="changeCardColor('dot2')"></span>
+                        <span class="dot dot3 me-2" (click)="changeCardColor('dot3')"></span>
+                    </div>
+                    <!-- ************Name Font Option Dropdown************** -->
+                    <div *ngIf="cardDetails.cardType == 4" class="col-6 mt-4 pb-5">
+                        <p class="bottomheading">Select a font:</p>
+
+                        <select class="form-select" #any1 (change)="onFontSelectionChange(any1.value)">
+                            <option *ngFor="let font of fontOptions" [value]="font" [selected]="font == selectedFont">
+                                {{font}}
+                            </option>
+                        </select>
+
+                    </div>
+                    <div *ngIf="cardDetails.cardType == 4" class="col-6 mt-4 pb-5">
+                        <p class="fontDFamily" [ngStyle]="{'font-family': selectedFont }">Selected Font: {{ selectedFont }}</p>
+                    </div>
+                    <!-- ************Name Font Option Dropdown************** -->
+
+                    <div class="row mb-4" *ngIf="!showClose && !showCustom">
+                        <div class="col-sm-6">
+                            <div class="form-check">
+                                <input class="form-check-input point" (click)="changeLogoColor(1)"
+                                    [checked]="logoShade == true" type="radio" name="frontshade" id="frontshade1">
+                                <label class="form-check-label" for="frontshade1">Light Logo</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-check">
+                                <input class="form-check-input point" (click)="changeLogoColor(2)"
+                                    [checked]="logoShade == false" type="radio" name="frontshade" id="frontshade2">
+                                <label class="form-check-label" for="frontshade2">Dark Logo</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6" *ngIf="!showCustom">
+                        <p class="bottomheading" style="margin-right: 12px;">Upload Logo</p>
+                        <div class="mt-4">
+                            <div class="circle" title="Remove logo" *ngIf="showClose" (click)="removeLogo()"><span
+                                    class="close">x</span></div>
+                            <label class="hoverable" for="fileInput">
+                                <img [ngClass]="{'uploadImg':!showClose,'customLogo':showClose}"
+                                    [src]="customLogo ? customLogo : 'assets/images/buy now/demo logo.png'">
+                            </label>
+                            <input id="fileInput" class="form-control" accept="image/png, image/jpeg" type='file'
+                                (change)="onSelectFile($event)">
+                        </div>
+                    </div>
+                    <div class="col-6" *ngIf="!showCustom">
+                        <p class="bottomheading" style="margin-right: 12px;">Logo Size ({{logoSize}})</p>
+                        <input type="range" *ngIf="!showClose" [(ngModel)]="logoSize"
+                            (ngModelChange)="resizeLogo(logoSize)" min="9" max="150" class="form-range custom-range"
+                            id="customRange1">
+                        <input type="range" *ngIf="showClose" [(ngModel)]="logoSize"
+                            (ngModelChange)="resizeLogo(logoSize)" min="25" max="150" class="form-range custom-range"
+                            id="customRange1">
+                    </div>
+
+                    <div class="row">
+                        <p *ngIf="showClose && !showCustom && showLogoFront" class="bottomheading mt-4 mb-3"
+                            style="margin-right: 12px;">Logo Direction
+                        </p>
+
+                        <div class="row" *ngIf="showClose && !showCustom && showLogoFront">
+                            <div class="col-6">
+                                <label *ngIf="cardDetails.logoPosition == 'topLeft' || cardDetails.logoPosition == 'topRight' || cardDetails.logoPosition == 'topCenter' || cardDetails.logoPosition == 'midLeft' || cardDetails.logoPosition == 'midRight' || cardDetails.logoPosition == 'midCenter'">
+                                    Move Vertically ({{frontMarginTop}})
+                                </label>
+                                <label *ngIf="cardDetails.logoPosition == 'bottomLeft' || cardDetails.logoPosition == 'bottomRight' || cardDetails.logoPosition == 'bottomCenter'">
+                                    Move Vertically ({{frontMarginBottom}})
+                                </label>
+                                <input type="range"
+                                    *ngIf="cardDetails.logoPosition == 'topLeft' || cardDetails.logoPosition == 'topRight' || cardDetails.logoPosition == 'topCenter' || cardDetails.logoPosition == 'midLeft' || cardDetails.logoPosition == 'midRight' || cardDetails.logoPosition == 'midCenter'"
+                                    [(ngModel)]="frontMarginTop" (ngModelChange)="moveTop(frontMarginTop)" min="-20"
+                                    max="20" class="form-range custom-range">
+                                <input type="range"
+                                    *ngIf="cardDetails.logoPosition == 'bottomLeft' || cardDetails.logoPosition == 'bottomRight' || cardDetails.logoPosition == 'bottomCenter'"
+                                    [(ngModel)]="frontMarginBottom" (ngModelChange)="moveBottom(frontMarginBottom)"
+                                    min="-20" max="20" class="form-range custom-range">
+                            </div>
+                            <div class="col-6">
+                                <label *ngIf="cardDetails.logoPosition == 'topLeft' || cardDetails.logoPosition == 'bottomLeft' || cardDetails.logoPosition == 'midLeft' || cardDetails.logoPosition == 'topCenter' || cardDetails.logoPosition == 'midCenter' || cardDetails.logoPosition == 'bottomCenter'">
+                                    Move Horizontally ({{frontMarginLeft}})
+                                </label>
+                                <label *ngIf="cardDetails.logoPosition == 'bottomRight' || cardDetails.logoPosition == 'topRight' || cardDetails.logoPosition == 'midRight'">
+                                    Move Horizontally ({{frontMarginRight}})
+                                </label> 
+                                <input type="range"
+                                    *ngIf="cardDetails.logoPosition == 'topLeft' || cardDetails.logoPosition == 'bottomLeft' || cardDetails.logoPosition == 'midLeft' || cardDetails.logoPosition == 'topCenter' || cardDetails.logoPosition == 'midCenter' || cardDetails.logoPosition == 'bottomCenter'"
+                                    [(ngModel)]="frontMarginLeft" (ngModelChange)="moveLeft(frontMarginLeft)" min="-20"
+                                    max="20" class="form-range custom-range">
+                                <input type="range"
+                                    *ngIf="cardDetails.logoPosition == 'bottomRight' || cardDetails.logoPosition == 'topRight' || cardDetails.logoPosition == 'midRight'"
+                                    [(ngModel)]="frontMarginRight" (ngModelChange)="moveRight(frontMarginRight)"
+                                    min="-20" max="20" class="form-range custom-range">
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div *ngIf="cardDetails?.cardType == 4 && showCustom == false && showBackQRPersonal == false">
+                        <div *ngIf="showFrontQR">
+                            <div class="mt-4">Delete QR</div>
+                            <div class="mt-4"><button class="btn btn-dark deleteBtn" (click)="deleteFrontQr()"><i
+                                        class="fa fa-trash"></i> &nbsp; Delete</button></div>
+                        </div>
+                        <div *ngIf="!showFrontQR">
+                            <div class="mt-4">Add QR</div>
+                            <div class="mt-4"><button class="btn btn-dark deleteBtn" (click)="showFrontQrCode()">Add
+                                    QR</button></div>
+                        </div>
+                    </div>
+
+                    <!-- ******************* FRONT changes For Adding QR Code For personal card ONLY 'custom design'  ************************ -->
+
+                    <div *ngIf="cardDetails?.cardType == 4 && showCustom == true && !showBackQRPersonal">
+                        <div *ngIf="showFrontQRPersonal">
+                            <div class="mt-4">Delete Custom Design QR</div>
+                            <div class="mt-4"><button class="btn btn-dark deleteBtn"
+                                    (click)="deleteFrontQrPersonal()"><i class="fa fa-trash"></i> &nbsp;
+                                    Delete Custom Design QR</button></div>
+                        </div>
+                        <div *ngIf="!showFrontQRPersonal">
+                            <div class="mt-4">Add Custom Design QR</div>
+                            <div class="mt-4"><button class="btn btn-dark deleteBtn"
+                                    (click)="showFrontQrCodePersonal()">Add Custom Design QR</button></div>
+                        </div>
+                    </div>
+
+                    <!-- ******************************************************************************************************* -->
+
+                    <div *ngIf="!showCustom">
+                        <div *ngIf="showNFC == true">
+                            <div class="mt-4"
+                                *ngIf="(cardDetails.cardType == 1) || (cardDetails.cardType == 3) || (cardDetails.cardType == 4)">
+                                Delete NFC Logo</div>
+                            <div class="mt-4"
+                                *ngIf="(cardDetails.cardType == 1) || (cardDetails.cardType == 3) || (cardDetails.cardType == 4)">
+                                <button class="btn btn-dark deleteBtn2" (click)="toggleNFC()"><i style="color: white;"
+                                        class="fa fa-trash"></i> &nbsp; Delete NFC Logo</button>
+                            </div>
+                        </div>
+
+                        <div *ngIf="showNFC == false">
+                            <div class="mt-4"
+                                *ngIf="(cardDetails.cardType == 1) || (cardDetails.cardType == 3) || (cardDetails.cardType == 4 )">
+                                Add NFC Logo</div>
+                            <div class="mt-4"
+                                *ngIf="(cardDetails.cardType == 1) || (cardDetails.cardType == 3) || (cardDetails.cardType == 4 )">
+                                <button class="btn btn-dark deleteBtn2" (click)="toggleNFC()">Add NFC Logo</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 mt-4 pb-5">
+                        <p class="bottomheading" style="margin-right: 12px;">Upload your Custom card Design?</p>
+                        <div class="file-input ">
+                            <input type="file" accept="image/png, image/jpeg" (change)="uploadCustomCard($event)"
+                                name="file-input" id="file-input" class="file-input__input" />
+                            <label *ngIf="!showCustom" class="file-input__label" for="file-input">
+                                <svg style="color:black" aria-hidden="true" focusable="false" data-prefix="fas"
+                                    data-icon="upload" class="svg-inline--fa fa-upload fa-w-16" role="img"
+                                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                                    <path fill="currentColor"
+                                        d="M296 384h-80c-13.3 0-24-10.7-24-24V192h-87.7c-17.8 0-26.7-21.5-14.1-34.1L242.3 5.7c7.5-7.5 19.8-7.5 27.3 0l152.2 152.2c12.6 12.6 3.7 34.1-14.1 34.1H320v168c0 13.3-10.7 24-24 24zm216-8v112c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V376c0-13.3 10.7-24 24-24h136v8c0 30.9 25.1 56 56 56h80c30.9 0 56-25.1 56-56v-8h136c13.3 0 24 10.7 24 24zm-124 88c0-11-9-20-20-20s-20 9-20 20 9 20 20 20 20-9 20-20zm64 0c0-11-9-20-20-20s-20 9-20 20 9 20 20 20 20-9 20-20z">
+                                    </path>
+                                </svg>
+                                <span class="text-dark">Upload</span>
+                            </label>
+                            <div *ngIf="showCustom">
+                                <div class="my-4">
+                                    <button class=" btn btn-dark" (click)="removeCustomCard()">Remove Custom
+                                        Card</button>
+                                </div>
+                            </div>
+                            <span class="" style="color:#868F96">{{customCardFileName}}</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- back card options -->
+                <div *ngIf="side == 2" class="row mt-4">
+                    <div class="row mb-4" *ngIf="!showCustomBack">
+                        <p class="bottomheading" style="margin-right: 12px;">Select Card Color</p>
+                        <div class="col-2">
+                            <input [(ngModel)]="backCardColor" style="cursor: pointer;" type="color"
+                                class="form-control">
+                        </div>
+                    </div>
+                    <div class="row mb-4 ms-1" *ngIf="!showCustomBack">
+                        <span class="dot dot1 me-2" (click)="changeCardColor('dot1')"></span>
+                        <span class="dot dot2 me-2" (click)="changeCardColor('dot2')"></span>
+                        <span class="dot dot3 me-2" (click)="changeCardColor('dot3')"></span>
+                    </div>
+                    <div class="row mb-4" *ngIf="!showCustomBack && showLogo">
+                        <div class="col-sm-6">
+                            <div class="form-check">
+                                <input class="form-check-input point" (click)="changeLogoColor(1)"
+                                    [checked]="logoShade1 == true" type="radio" name="backshade" id="backshade1">
+                                <label class="form-check-label" for="backshade1">Light Logo</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-check">
+                                <input class="form-check-input point" (click)="changeLogoColor(2)"
+                                    [checked]="logoShade1 == false" type="radio" name="backshade" id="backshade2">
+                                <label class="form-check-label" for="backshade2">Dark Logo</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6" *ngIf="!showCustomBack && showLogo">
+                        <p class="bottomheading" style="margin-right: 12px;">Upload Logo</p>
+                        <div class="mt-4">
+                            <div class="circle" title="Remove logo" *ngIf="showBackClose" (click)="removeBackLogo()">
+                                <span class="close">x</span>
+                            </div>
+                            <label class="hoverable" for="fileInput2">
+                                <img [ngClass]="{'uploadImg':!showBackClose,'customLogo':showBackClose}"
+                                    [src]="customLogoBack ? customLogoBack : 'assets/images/buy now/demo logo.png'">
+                            </label>
+                            <input id="fileInput2" class="form-control" accept="image/png, image/jpeg" type='file'
+                                (change)="onSelectFile2($event)">
+                        </div>
+                    </div>
+                    <div class="col-6" *ngIf="!showCustomBack && showLogo">
+                        <p class="bottomheading" style="margin-right: 12px;">Logo Size ({{logoSizeBack}}) </p>
+                        <input type="range" *ngIf="!showBackClose" [(ngModel)]="logoSizeBack"
+                            (ngModelChange)="resizeBackLogo(logoSizeBack)" min="9" max="150"
+                            class="form-range custom-range" id="customRange2">
+                        <input type="range" *ngIf="showBackClose" [(ngModel)]="logoSizeBack"
+                            (ngModelChange)="resizeBackLogo(logoSizeBack)" min="25" max="150"
+                            class="form-range custom-range" id="customRange2">
+                    </div>
+
+                    <!--  -->
+
+                    <div class="row">
+                        <p *ngIf="side == 2 && showBackClose && !showCustomBack && showBackQR && showLogo"
+                            class="bottomheading mt-4 mb-3" style="margin-right: 12px;">Logo Direction
+                        </p>
+
+                        <div class="row" *ngIf="showBackClose && showBackQR && !showCustomBack && showLogo">
+                            <div class="col-6">
+                                <label>Move Vertically ({{backBottom}})</label>
+                                <input type="range" [(ngModel)]="backBottom" (ngModelChange)="moveTop(backBottom)"
+                                    min="-20" max="20" class="form-range custom-range">
+                            </div>
+                            <div class="col-6">
+                                <label>Move Horizontally ({{backRight}})</label>
+                                <input type="range" [(ngModel)]="backRight" (ngModelChange)="moveLeft(backRight)"
+                                    min="-20" max="20" class="form-range custom-range">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--  -->
+
+                    <!-- ******************* BACK changes For Adding Personal QR Code ONLY for "custom design" PERSONAL ************************ -->
+
+                    <div *ngIf="cardDetails?.cardType == 4 && showFrontQRPersonal == false && showCustomBack == true">
+                        <div *ngIf="showBackQRPersonal">
+                            <div class="mt-4">Delete Custom Design QR</div>
+                            <div class="mt-4"><button class="btn btn-dark deleteBtn" (click)="deleteBackQrPersonal()"><i
+                                        class="fa fa-trash"></i> &nbsp;
+                                    Delete Custom Design QR</button></div>
+                        </div>
+                        <div *ngIf="!showBackQRPersonal">
+                            <div class="mt-4">Add Custom Design QR</div>
+                            <div class="mt-4"><button class="btn btn-dark deleteBtn"
+                                    (click)="showBackQrCodePersonal()">Add Custom Design QR</button></div>
+                        </div>
+                    </div>
+
+                    <!-- ******************************************************************************************************* -->
+
+
+                    <div *ngIf="cardDetails?.cardType == 4 && !showCustomBack && !showFrontQRPersonal">
+                        <div *ngIf="showBackQR == true">
+                            <div class="my-4" *ngIf="showCustom == true && showCustomBack == false">Delete QR</div>
+                            <div class="my-4 ms-2" *ngIf="showCustom == true && showCustomBack == false"><button
+                                    class="btn btn-dark deleteBtn" (click)="deleteBackQr()"><i class="fa fa-trash"></i>
+                                    &nbsp; Delete QR</button></div>
+                        </div>
+
+                        <div *ngIf="showBackQR == false">
+                            <div class="my-4" *ngIf="showCustom == true && showCustomBack == false">Add QR</div>
+                            <div class="my-4 ms-2" *ngIf="showCustom == true && showCustomBack == false"><button
+                                    class="btn btn-dark deleteBtn" (click)="showBackQrCode()">Add QR</button></div>
+                        </div>
+                    </div>
+
+                    <div *ngIf="cardDetails?.cardType == 4 && !showCustomBack">
+                        <div *ngIf="showLogo">
+                            <div class="mt-4">Delete Logo</div>
+                            <div class="mt-4"><button class="btn btn-dark" (click)="toggleLogo()"><i
+                                        class="fa fa-trash"></i> &nbsp;Delete Logo</button></div>
+                        </div>
+
+                        <div *ngIf="!showLogo">
+                            <div class="mt-4">Add Logo</div>
+                            <div class="mt-4"><button class="btn btn-dark" (click)="toggleLogo()">Add Logo</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 mt-4 pb-5">
+                        <p class="bottomheading" style="margin-right: 12px;">Upload your Custom card Design?</p>
+                        <div class="file-input">
+                            <input type="file" accept="image/png, image/jpeg" (change)="uploadCustomCardBack($event)"
+                                name="file-input" id="file-input" class="file-input__input" />
+                            <label *ngIf="!showCustomBack" class="file-input__label" for="file-input">
+                                <svg style="color:black" aria-hidden="true" focusable="false" data-prefix="fas"
+                                    data-icon="upload" class="svg-inline--fa fa-upload fa-w-16" role="img"
+                                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                                    <path fill="currentColor"
+                                        d="M296 384h-80c-13.3 0-24-10.7-24-24V192h-87.7c-17.8 0-26.7-21.5-14.1-34.1L242.3 5.7c7.5-7.5 19.8-7.5 27.3 0l152.2 152.2c12.6 12.6 3.7 34.1-14.1 34.1H320v168c0 13.3-10.7 24-24 24zm216-8v112c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V376c0-13.3 10.7-24 24-24h136v8c0 30.9 25.1 56 56 56h80c30.9 0 56-25.1 56-56v-8h136c13.3 0 24 10.7 24 24zm-124 88c0-11-9-20-20-20s-20 9-20 20 9 20 20 20 20-9 20-20zm64 0c0-11-9-20-20-20s-20 9-20 20 9 20 20 20 20-9 20-20z">
+                                    </path>
+                                </svg>
+                                <span class="text-dark">Upload</span>
+                            </label>
+                            <div *ngIf="showCustomBack">
+                                <div [ngClass]="{'my-4':cardDetails?.cardType != 4,'mt-4':cardDetails?.cardType == 4}">
+                                    <button class="btn btn-dark" (click)="removeCustomCard2()">Remove Custom
+                                        Card</button>
+                                </div>
+                            </div>
+                            <span class="" style="color:#868F96">{{customCardBackFileName}}</span>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- <div *ngIf="cardDetails?.cardType == 4">
+                    <button class="btn btn-dark addBtn" data-bs-toggle="modal" data-bs-target="#staticBackdrop">Upload
+                        Excel</button>
+                </div> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-title uploadtext text-center">Upload User File</div>
+            <div class="modal-body mx-3">
+                <div class="container px-5">
+                    <div class="cardx text-center p-3">
+                        <label class="hoverable" for="fileInput1">
+                            <img class="uploadImg" src="assets/images/buy now/upload.png">
+                        </label>
+                        <input id="fileInput1" (change)="addFile($event)"
+                            accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                            type='file'>
+                        <h3 *ngIf="!excelName.length">Browse File</h3>
+                        <h3 *ngIf="excelName.length">{{excelName}}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer mx-3">
+                <button type="button" class="uploadFile px-5 py-3 text-white" (click)="checkUpload()"
+                    data-bs-dismiss="modal" aria-label="Close">Upload File</button>
+            </div>
+            <div class="mb-3 text-center mx-3"> <span class=""><img src="assets/images/buy now/download.png"
+                        width="16px" alt=""></span> Download Dummy File <span style="color:#2C71F6"
+                    class="text-decoration-underline point" (click)="downloadDummyFile()">Download</span></div>
+        </div>
+    </div>
+</div>
+
+
+
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" [fullScreen]="true" color="white" type="ball-circus"
+    [fullScreen]="true">
+    <p style="color: white">Loading...</p>
+</ngx-spinner>

@@ -1,0 +1,671 @@
+.container {
+    background: #ffffff !important;
+    border-radius: 10px !important;
+}
+
+mat-dialog-container {
+    background-color: ghostwhite;
+}
+
+.h2 {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 38px;
+    color: #b6996c;
+}
+
+.btn-dark {
+    border-radius: 10px;
+    float: right;
+}
+
+.form-select {
+    background-color: #f7f9fb !important;
+}
+
+.form-control {
+    background-color: #f7f9fb !important;
+}
+
+.box {
+    border: 1px solid #d6dbe7;
+    border-radius: 4px;
+}
+
+.smallBox {
+    border: 1px solid #d6dbe7;
+    border-radius: 5px;
+}
+
+.custom-card {
+    margin-bottom: 20px;
+    background-color: #f7f9fb;
+}
+
+.button-end {
+    text-align: end;
+}
+
+
+/* p {
+      font-family: "Lexend";
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 25px;
+      letter-spacing: 0.03em;
+      text-align: left;
+    } */
+
+.qrA1 {
+    position: relative;
+}
+
+.qr5 {
+    position: relative;
+    top: 85%;
+    left: 50%;
+    transform: translate(-50%, 132%);
+}
+
+.Qr5 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.overwrite {
+    z-index: 1000 !important;
+}
+
+.px1 {
+    font-family: "Lexend";
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 30px;
+    letter-spacing: 0.1em;
+    text-align: left;
+}
+
+label {
+    font-family: "Lexend";
+    font-size: 10px;
+    font-weight: 400;
+    color: #868f96;
+}
+
+::-webkit-input-placeholder {
+    font-family: "Lexend";
+    font-size: 15px;
+}
+
+.card-body {
+    /* height: 50px;
+        width: 200px; */
+    border-radius: 4px;
+}
+
+.title-text {
+    font-family: "Lexend";
+    font-weight: 500;
+}
+
+
+/* .table>:not(caption){
+    border-bottom-width: none;
+    } */
+
+textarea {
+    font-family: "Lexend";
+    font-weight: 400;
+    width: 100%;
+    background-color: #f7f9fb !important;
+    border: 1px solid #ced4da;
+}
+
+tbody,
+td,
+tfoot,
+th,
+thead,
+tr {
+    border-style: none;
+}
+
+.card-area {
+    font-family: "Lexend";
+    font-weight: 400;
+    width: 100%;
+    background-color: #f7f9fb !important;
+    border: 1px solid #ced4da;
+}
+
+#card-text-id {
+    text-align: center;
+    margin-top: 2px;
+}
+
+.h4 {
+    font-family: "Lexend";
+    font-weight: 500;
+    font-size: 20px;
+}
+
+.position {
+    font-family: "Lexend";
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.Heading-pic {
+    display: flex;
+    margin-top: 20px;
+    margin-left: 20px;
+}
+
+.dummypic {
+    height: 100px;
+    border-radius: 10px;
+}
+
+.name {
+    font-family: "Lexend";
+    font-weight: 500;
+    font-size: 20px;
+}
+
+.action {
+    font-family: "Lexend";
+    font-weight: 600;
+    margin-left: 76px;
+}
+
+.action1 {
+    font-family: "Lexend";
+    font-weight: 600;
+    margin-left: 46px;
+}
+
+.gold {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    border-color: #b6996c;
+    color: #b6996c;
+    margin: 10px;
+    border: 1px solid;
+    height: 50px;
+    width: 165px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+.gold:focus {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    border-color: #b6996c;
+    color: #b6996c;
+    border-radius: 12px;
+    background-color: white;
+    margin: 10px;
+    box-shadow: none;
+}
+
+.red {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    border-color: #8b8b8b;
+    color: #8b8b8b;
+    margin: 10px;
+    border: 1px solid;
+    height: 50px;
+    width: 165px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+.red:focus {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    border-color: #8b8b8b;
+    color: #8b8b8b;
+    border-radius: 12px;
+    background-color: white;
+    margin: 10px;
+    box-shadow: none;
+}
+
+.PendingClass {
+    font-family: "Lexend";
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    color: #8b8b8b;
+}
+
+.done {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    border-color: #b6996c;
+    color: #ffffff;
+    background-color: #b6996c;
+    margin: 10px;
+    box-shadow: none;
+    border: 1px solid;
+    height: 50px;
+    width: 191px;
+    border-radius: 12px;
+}
+
+.done:focus {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    border-color: #b6996c;
+    color: #ffffff;
+    border-radius: 12px;
+    background-color: #b6996c;
+    margin: 10px;
+    box-shadow: none;
+}
+
+.black {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    border-color: #000000;
+    color: #ffffff;
+    background-color: #000000;
+    margin: 10px;
+    box-shadow: none;
+    border: 1px solid;
+    height: 50px;
+    width: 191px;
+    border-radius: 12px;
+}
+
+.black:focus {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    border-color: #000000;
+    color: #ffffff;
+    border-radius: 12px;
+    background-color: #000000;
+    margin: 10px;
+    box-shadow: none;
+}
+
+.donestatus {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 600;
+    color: #32ab00;
+    margin-left: 26px;
+}
+
+.top {
+    height: 46px;
+}
+
+.top1 {
+    height: 58px;
+}
+
+.leftPosition1 {
+    float: left;
+    margin-top: 4px;
+}
+
+.leftPosition {
+    float: left;
+}
+
+.centerPosition {
+    display: initial;
+    margin-left: 86px;
+}
+
+.centerPositionlogo {
+    /* display: initial;
+    margin-left: 90px; */
+    text-align: center;
+}
+
+
+/* .centerQr{
+  position: absolute;
+    top: 80%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+} */
+
+.centerQr {
+    display: initial;
+    margin-left: 112px;
+}
+
+.logo7 {
+    margin-left: 18px
+}
+
+.logo4 {
+    margin-left: 18px
+}
+
+.logo2 {
+    margin-left: 18px
+}
+
+.centerPositionuploadlogo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.rightPosition {
+    float: right;
+}
+
+.rightPosition1 {
+    float: right;
+    bottom: 10px;
+    right: 5px;
+}
+
+.leftPosition2 {
+    float: left;
+    bottom: 10px;
+}
+
+.linehgt {
+    line-height: 46px;
+}
+
+.lh {
+    line-height: 96px;
+}
+
+.lh2 {
+    line-height: 72px;
+}
+
+.lh3 {}
+
+.vabtm {
+    vertical-align: bottom;
+}
+
+.customCard {
+    margin-left: auto;
+    margin-right: auto;
+    width: 86mm !important;
+    height: 54mm;
+    /* width: 297mm !important;
+  height: 254mm; */
+    background-color: black;
+    padding: 20px;
+    position: relative;
+    border-radius: 10px;
+    /* border: 1px solid; */
+}
+
+.customCardPic {
+    margin-left: auto;
+    margin-right: auto;
+    background-color: black;
+    padding: 20px;
+    width: 86mm !important;
+    height: 54mm;
+    position: relative;
+    /* border: 1px solid; */
+}
+
+.customCard3 {
+    margin-left: auto;
+    margin-right: auto;
+    background-color: black;
+    /* padding: 20px; */
+    padding: 14px;
+    width: 86mm !important;
+    height: 54mm;
+    /* width: 297mm !important;
+  height: 254mm; */
+    position: relative;
+    /* border: 1px solid; */
+}
+
+.customCard4 {
+    /* width: 100%;
+    max-width: 100%; */
+    margin-left: auto;
+    margin-right: auto;
+    width: 86mm !important;
+    height: 54mm;
+    /* width: 297mm !important;
+  height: 254mm; */
+    position: relative;
+    /* border: 1px solid; */
+}
+
+p {
+    font-family: "Lexend";
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.tdHeading {
+    font-family: "Lexend";
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.logoPos {
+    position: absolute;
+    bottom: 14px;
+    right: 14px
+}
+
+.logoPos2 {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+}
+
+.tdHeading1 {
+    font-family: "Lexend";
+    font-size: 18px;
+    font-weight: 500;
+}
+
+td {
+    font-family: "Lexend";
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 23px;
+    letter-spacing: 0em;
+}
+
+.displayNone {
+    display: none;
+}
+
+.name {
+    position: relative;
+}
+
+.name3 {
+    margin-top: -6px!important;
+}
+
+.name7 {
+    margin-left: 18px
+}
+
+.name4 {
+    margin-left: 18px
+}
+
+.name2 {
+    margin-left: 18px
+}
+
+.logo {
+    position: relative;
+}
+
+.logo1 {
+    top: -4%;
+    left: 66%;
+    transform: translate(-183%, 66%);
+    text-align: -webkit-left;
+}
+
+.logo5 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.logo9 {
+    position: absolute;
+    top: 77%;
+    left: 58%;
+}
+
+.nfc {
+    position: relative;
+}
+
+.nfc1 {
+    margin-top: -5px;
+    margin-left: -5px;
+}
+
+.nfc3 {
+    margin-top: -5px;
+    margin-right: -5px;
+}
+
+.nfc7 {
+    margin-top: 2px;
+    margin-left: -4px;
+}
+
+.nfc9 {
+    margin-top: 2px;
+    margin-left: -4px;
+}
+
+.backuploadLogopoition {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+}
+
+.qr {
+    position: relative;
+}
+
+.qrA {
+    position: absolute;
+}
+
+
+/* .qr1 {
+  top: 12%;
+  margin-left: 20px;
+} */
+
+.qr2 {}
+
+.qr3 {
+    /* margin-right: 5px; */
+    margin-right: 0px;
+}
+
+.qr4 {
+    margin-top: -95px;
+}
+
+.qr5 {}
+
+.qr6 {
+    margin-right: 5px;
+    margin-top: -95px;
+}
+
+.qr7 {
+    /* margin-top: -10px; */
+}
+
+.qr8 {
+    /* margin-top: -10px; */
+}
+
+.qr9 {
+    /* margin-top: -10px; */
+    margin-right: 2px;
+}
+
+.bottomflexbutton {
+    display: inline-flex;
+    margin-top: 10px;
+    justify-content: space-between;
+}
+
+.raw {
+    display: flex;
+    justify-content: space-around;
+}
+
+.raw1 {
+    display: flex;
+    justify-content: space-around;
+}
+
+.divToDownload {
+    margin-top: 70px;
+    /* transform: rotate(270deg); */
+}
+
+.modal-dialog {
+    max-width: 1055px;
+}
+
+.PdfDisplay {
+    display: unset;
+}
+
+@media screen and (min-width: 00px) and (max-width: 500px) {
+    .bottomflexbutton {
+        display: block;
+        text-align: center;
+    }
+    .action {
+        margin-left: 0;
+    }
+    .action1 {
+        margin-left: 0;
+    }
+}
+
+@media screen and (min-width: 00px) and (max-width: 950px) {
+    .raw {
+        display: block;
+    }
+    .raw1 {
+        display: block;
+    }
+    .productBack {
+        margin-top: 20px;
+    }
+}

@@ -1,0 +1,137 @@
+<div class="baseclass ">
+    <div class="row p-4">
+        <div class="col-lg-6 col-md-6 col-sm-6 col-6">
+            <h2 class="h2" *ngIf="Editing==false">Add BLOG</h2>
+            <h2 class="h2" *ngIf="Editing==true">Edit BLOG</h2>
+
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-3 col-6 mb-4 ">
+            <button class="btn btn-dark px-4 py-2" type="submit" *ngIf="Editing==false"
+                (click)="submit()">Submit</button>
+            <button class="btn btn-dark px-4 py-2" type="submit" *ngIf="Editing==true"
+                (click)="submit()">Update</button>
+        </div>
+    </div>
+    <hr style="border: 2px solid #D6DBE7;">
+    <!-- <div class="FlexDesign">
+        <div class="col-lg-8 col-md-12"> -->
+    <div class="row">
+        <form #myform="ngForm" [formGroup]="BlogForm">
+            <div class="p-4">
+                <div class="row">
+                    <div class="col-sm-8 mb-8"></div>
+
+                    <div class="col-sm-12 mb-3 ">
+                        <label class="form-label">Select Language</label>
+                        <select class="form-select" formControlName="language" #select
+                            aria-label="Default select example" (change)="saveValue(select.value)">
+                            <!-- <option [selected] value=""> Select Language</option> -->
+                            <option value="1">English</option>
+                            <option value="2">Polish</option>
+                        </select>
+                        <div *ngIf="submitted && f['language'].errors" class="error">
+                            <div *ngIf="f['language'].errors['required']">Language is required</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 mb-3">
+                        <label class="form-label">Title</label>
+                        <input type="text" class="form-control title-text" name="title" formControlName="title">
+                        <div *ngIf="submitted && f['title'].errors" class="error">
+                            <div *ngIf="f['title'].errors['required']">
+                                Title is required
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea name="textarea" id="textarea" formControlName="description" cols="30"
+                            name="description" rows="8"></textarea>
+                        <div *ngIf="submitted && f['description'].errors" class="error">
+                            <div *ngIf="f['description'].errors['required']">
+                                Description is required
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 mb-3">
+                        <label class="form-label">Author Name</label>
+                        <input type="text" class="form-control title-text" name="author" formControlName="author">
+                        <div *ngIf="submitted && f['author'].errors" class="error">
+                            <div *ngIf="f['author'].errors['required']">
+                                Author Name is required
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4">
+                <div class="row">
+                    <div class="col-sm-12 mb-3">
+                        <label class="form-label">Editor</label>
+                        <p-editor formControlName="editor" name="editor" class="custom-editor"
+                            [style]="{'height':'320px'}" [config]="{ toolbar: editorToolbarOptions }"></p-editor>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4">
+                <div class="row">
+                    <p class="uploadHeading" *ngIf="Editing==false">Add Meta Tag </p>
+                    <p class="uploadHeading" *ngIf="Editing==true">Edit Meta Tag </p>
+                </div>
+    
+                <div class="row">
+                    <div class="col-sm-12 mb-3">
+                        <label class="form-label">Keyword</label>
+                        <input type="text" class="form-control title-text" name="metaKeyword" formControlName="metaKeyword">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 mb-3">
+                        <label class="form-label">Meta Description</label>
+                        <textarea name="textarea" id="textarea" formControlName="metaDescription" cols="30"
+                            name="metaDescription" rows="8"></textarea> 
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div class="col-sm-6 col-md-6 col-lg-6 mb-4 mainBox">
+            <div class="row">
+                <p class="uploadHeading">Features Image</p>
+            </div>
+
+            <div class="custom-box mb-5" *ngIf="!localprofileImage && !profileImage">
+                <div class="insidebox">
+                    <div class="Upload-Icon" style="text-align: center;">
+                        <img src="assets/images/Vector.svg" alt="">
+                    </div>
+                    <div class="BoxHeadingDiv mt-2">
+                        <p class="box-heading">Upload Photo</p>
+                        <input id="file-input" type="file" class="custom-file-input mb-2" ngModel name="img"
+                            accept="image/*" (change)="selectFile($event)" />
+                    </div>
+                </div>
+            </div>
+            <!-- uploaded image -->
+            <div class="upload mb-4" *ngIf="localprofileImage || profileImage">
+                <div *ngIf="localprofileImage || profileImage" (click)="removeImg()" class="circle"><span
+                        class="close">x</span></div>
+
+                <img *ngIf="profileImage && !localprofileImage" [src]="imgBaseUrl + profileImage"
+                    alt="Image Not Avaliable" class="uploadedImg" style="width: 100px; height: 100px" />
+                <img *ngIf="profileImage && localprofileImage" [src]="localprofileImage" alt="Image Not Avaliable"
+                    class="uploadedImg" style="width: 100px; height: 100px" />
+                <img *ngIf="!profileImage && localprofileImage" [src]="localprofileImage" alt="Image Not Avaliable"
+                    class="uploadedImg" style="width: 100px; height: 100px" />
+
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" [fullScreen]="true" color="white" type="ball-circus"
+    [fullScreen]="true">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>

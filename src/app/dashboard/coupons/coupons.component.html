@@ -1,0 +1,94 @@
+<div class="baseclass p-4">
+    <div class="row">
+        <div class="col-lg-4 col-md-3 col-sm-3 col-6">
+            <h2 class="h2">Coupons</h2>
+        </div>
+
+        <div class="topbtn col-lg-8 col-md-9 col-sm-9 col-6 mb-4 text-end">
+            <button class="addBtn" (click)="redirect()">Add Coupon</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="inputclass col-lg-4 col-md-4 col-sm-4 col-12 mb-4 text-end">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="Coupon Name" name="search" #search
+                    [(ngModel)]="SearchInput" (keyup)="onFilterKeySearch()" />
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-4 mb-4 text-end" style="margin-bottom: 20px;">
+            <select class="form-select" [(ngModel)]="activeInactive" #status="ngModel"
+                aria-label="Default select example" (change)="Searching(status.value)">
+                <option selected value="">All Coupons</option>
+                <option value="1">Active Coupons</option>
+                <option value="2">Inactive Coupons</option>
+                <option value="3">Expired Coupons</option>
+            </select>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-12 mb-4 text-end">
+            <select class="form-select" [(ngModel)]="couponType" #Type="ngModel" aria-label="Default select example"
+                (change)="Searching1(Type.value)">
+                <option selected value="">All Coupons</option>
+                <option value="FLAT">FLAT</option>
+                <option value="PERCENTAGE">PERCENTAGE</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row p-3 table-responsive" style="overflow: auto">
+        <table class="table text-center">
+            <thead>
+                <tr>
+                    <th>S.No.</th>
+                    <th>Coupon Name</th>
+                    <th>Coupon Code</th>
+                    <!-- <th>Description</th> -->
+                    <th>Coupon Type</th>
+                    <th>Discount</th>
+                    <th>Valid Till</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr
+                    *ngFor="let coupon of couponData | paginate : { itemsPerPage: 20, currentPage: page, totalItems: total }, let i = index">
+                    <th>{{ (page - 1) * count + i + 1 }}</th>
+                    <!-- <td><img src="assets/images/Group 752.png" alt="Users"></td> -->
+                    <!-- <td>{{ coupon.description }}</td> -->
+                    <td>{{ coupon.couponName }}</td>
+                    <td>{{ coupon.couponCode }}</td>
+                    <td>
+                        <p *ngIf="coupon.couponType == 'FLAT'">FLAT</p>
+                        <p *ngIf="coupon.couponType == 'PERCENTAGE'">PERCENTAGE (%)</p>
+                    </td>
+                    <td *ngIf="coupon.discount">{{ coupon?.discount }}</td>
+                    <td>{{ coupon?.validTill}}</td>
+                    <td>
+                        <p *ngIf="coupon.status == 1">Active</p>
+                        <p *ngIf="coupon.status == 2">Inactive</p>
+                        <p *ngIf="coupon.status == 3">Expired</p>
+                    </td>
+                    <td style="text-align: -webkit-center;">
+                        <div class="btn-group" style="cursor: pointer;">
+                            <button type=" click" class="dropdown-item" name="openModal" id="openModal"
+                                (click)="openDetail(coupon._id)">
+                                <i class="fas fa-pen"></i>
+                            </button>
+                            <button type=" click" class="dropdown-item" name="openModal" id="openModal"
+                                (click)="confirmDeleteBox(coupon._id, coupon)">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <pagination-controls class="pagination" [responsive]="true" (pageChange)="pageChanged($event)"
+            previousLabel="Prev" nextLabel="Next"></pagination-controls>
+    </div>
+</div>
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" [fullScreen]="true" color="white" type="ball-circus"
+    [fullScreen]="true">
+    <p style="color: white">Loading...</p>
+</ngx-spinner>

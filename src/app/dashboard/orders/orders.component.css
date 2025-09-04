@@ -1,0 +1,362 @@
+.response {
+    font-family: "Lexend";
+    font-style: normal;
+    color: #b6996c;
+}
+
+.addBtn {
+    background-color: #b6996c;
+    border-radius: 10px;
+    border: 0px;
+    text-decoration: none;
+    color: white;
+    padding: 11px 27px;
+    font-family: "Lexend";
+    font-size: 15px;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.form-control {
+    background-color: #f7f9fb !important;
+}
+
+.form-select {
+    background-color: #f7f9fb !important;
+}
+
+input {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+}
+
+table,
+td {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 15px;
+    /* identical to box height */
+    letter-spacing: 0.03em;
+    color: #000000;
+}
+
+th {
+    font-family: "Lexend";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+}
+
+p {
+    font-family: "Lexend";
+    font-size: 15px;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.PendingClass {
+    font-family: "Lexend";
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    color: #111010;
+}
+
+.nootp {
+    font-family: "Lexend";
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    color: #ff0000;
+}
+
+.baseclass {
+    background: #ffffff !important;
+    border-radius: 10px !important;
+}
+
+.baseclass {
+    margin: 0;
+}
+
+.h2 {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 38px;
+    color: #b6996c;
+}
+
+.cardImg {
+    width: 128px;
+    height: 77px;
+}
+
+.displayNone {
+    display: none;
+}
+
+.name {
+    position: relative;
+}
+
+.logo {
+    position: relative;
+}
+
+.logo1 {
+    top: -4%;
+    left: 66%;
+    transform: translate(-183%, 66%);
+    text-align: -webkit-left;
+}
+
+.logo5 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.logo9 {
+    position: absolute;
+    top: 77%;
+    left: 58%;
+}
+
+.nfc {
+    position: relative;
+}
+
+.qr {
+    position: relative;
+}
+
+.qrA {
+    position: absolute;
+}
+
+.qr1 {
+    top: 12%;
+}
+
+
+/* .qr2 {
+  top: -11%;
+  left: 50%;
+  transform: translate(-50%, 66%);
+  margin-top: 8px;
+}
+
+.qr3 {
+  top: -11%;
+  right: -8%;
+  transform: translate(-80%, 66%);
+  margin-top: 8px;
+}
+
+.qr4 {
+  top: 50%;
+  left: 2%;
+  transform: translate(20%, -50%);
+}
+
+.qr5 {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.qr6 {
+  top: 50%;
+  right: 2%;
+  transform: translate(-26%, -50%);
+}
+
+.qr7 {
+  bottom: -5%;
+  left: 2%;
+  transform: translate(20%, -50%);
+}
+
+.qr8 {
+  bottom: -5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.qr9 {
+  bottom: -5%;
+  right: 4%;
+  transform: translate(-26%, -50%);
+} */
+
+.qr2 {}
+
+.qr3 {
+    margin-right: 5px;
+}
+
+.qr4 {
+    margin-top: -95px;
+}
+
+.qr5 {}
+
+.qr6 {
+    margin-right: 5px;
+    margin-top: -95px;
+}
+
+.qr7 {
+    margin-top: -10px;
+}
+
+.qr8 {
+    margin-right: 23px;
+}
+
+.qr9 {
+    margin-top: -10px;
+    margin-right: 5px;
+}
+
+.nfc1 {
+    margin-top: -10px;
+    margin-left: -5px;
+}
+
+.nfc3 {
+    margin-top: -10px;
+    margin-right: -5px;
+}
+
+.nfc7 {
+    margin-top: 10px;
+    margin-left: -5px;
+}
+
+.nfc9 {
+    margin-top: 10px;
+    margin-right: -5px;
+}
+
+.top {
+    height: 46px;
+}
+
+.leftPosition {
+    float: left;
+}
+
+.centerPosition {
+    display: initial;
+}
+
+.centerPositionlogo {
+    display: initial;
+    margin-left: 16px;
+}
+
+.centerPositionuploadlogo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.rightPosition {
+    float: right;
+}
+
+.linehgt {
+    line-height: 46px;
+}
+
+.lh {
+    line-height: 83px;
+}
+
+.lh2 {
+    line-height: 72px;
+}
+
+.vabtm {
+    vertical-align: bottom;
+}
+
+.centerQr {
+    /* position: absolute;
+    top: 80%;
+    left: 50%;
+    transform: translate(-50%, -50%); */
+    /* top: 50%;
+    left: 50%;
+    transform: translate(-9%, 1%); */
+    transform: translate(4%, 1%);
+}
+
+.backuploadLogopoition {
+    width: 50px;
+    float: right;
+    margin-top: 84px;
+}
+
+.logoback {
+    position: relative;
+}
+
+.customCard {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    width: 296px !important;
+    background-color: black;
+    height: 180px;
+    padding: 20px;
+    position: relative;
+    border-radius: 10px;
+    border: 1px solid;
+}
+
+.customCard1 {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    width: 296px !important;
+    height: 180px;
+    /* padding: 20px; */
+    position: relative;
+    border-radius: 10px;
+    border: 1px solid;
+}
+
+.Addimage {
+    background-image: url("../../../assets/images/back2");
+}
+
+tbody>tr:hover {
+    cursor: pointer;
+    background-color: #ffdeae;
+}
+
+.highlight {
+    font-weight: 600;
+}
+
+.deleteBtn{
+    background-color: white !important;
+}
+
+
+@media screen and (min-width: 992px) {
+    .inputclass {
+        padding-right: 0;
+        padding-left: 24px;
+    }
+}

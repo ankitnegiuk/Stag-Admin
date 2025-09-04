@@ -1,0 +1,299 @@
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&display=swap");
+@import "~ng-pick-datetime/assets/style/picker.min.css";
+@import "~ngx-spinner/animations/ball-circus.css";
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+
+/* "node_modules/ngx-spinner/animations/ball-circus.css", */
+
+@use "@nebular/auth/styles/globals" as *;
+
+@include nb-install() {
+    @include nb-theme-global();
+    @include nb-auth-global();
+}
+
+@import "primeng/resources/themes/lara-light-blue/theme.css";
+@import "primeng/resources/primeng.css";
+
+
+::ng-deep .navigation .link nb-icon {
+    display: none !important;
+}
+
+.point {
+    cursor: pointer;
+}
+
+
+.forgot-password {
+    display: none;
+}
+
+
+mat-dialog-container#order-component {
+    background-color: ghostwhite;
+}
+
+.nb-theme-default nb-layout .layout {
+    background-color: unset;
+    color: #222b45;
+    font-family: Open Sans, sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.25rem;
+    min-height: 100vh;
+}
+
+.nb-theme-default nb-checkbox.status-basic .custom-checkbox {
+    width: 19px;
+    height: 19px;
+}
+
+
+/* Chrome, Safari, Edge, Opera */
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+/* Firefox */
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.nb-theme-default nb-checkbox .text {
+    font-family: "Lexend";
+}
+
+
+.ngx-pagination .current {
+    background: #B5986B !important;
+}
+
+ng-select>ng-dropdown-panel {
+    background: white;
+    margin-top: 13px;
+    padding: 20px;
+    margin-left: -12px;
+}
+
+ng-select.owneridAddOrder>.ng-select-container.ng-has-value {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.4rem !important;
+
+}
+
+ng-select.userSelect>.ng-select-container.ng-has-value {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    margin-left: 4px;
+    line-height: 1.4rem !important;
+
+}
+
+ng-select>.ng-select-container {
+
+    line-height: 1.4rem !important;
+}
+
+/* #owneridAddOrder>.ng-select-container.ng-has-value{
+    line-height: normal !important;
+} */
+
+.nb-theme-default nb-layout-header>nav {
+    box-shadow: none;
+}
+
+.nb-theme-default nb-layout-column {
+    background-color: none;
+}
+
+.nb-theme-default nb-menu .menu-item {
+    border-bottom: none;
+}
+
+.nb-theme-default nb-menu ul.menu-items {
+    margin-right: 54px;
+    margin-left: 14px;
+}
+
+.nb-theme-default nb-sidebar-header {
+    margin-bottom: -28px;
+}
+
+.nb-theme-default nb-menu .menu-item a.active {
+    background-color: #e6eefe;
+    border-radius: 10px;
+}
+
+.nb-theme-default nb-checkbox.status-basic .text {
+    color: #000000;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nb-theme-default nb-checkbox.status-basic .custom-checkbox {
+    width: 16px;
+    height: 16px;
+}
+
+.nb-theme-default nb-menu .menu-item a {
+    font-family: "Lexend";
+    font-weight: 400;
+    letter-spacing: 0em;
+    text-align: left;
+}
+
+.nb-theme-default nb-menu .menu-item a:after {
+    background-color: #ffffff;
+}
+
+.nb-theme-default nb-sidebar.compacted nb-menu {
+    width: 6.5rem;
+}
+
+.fa-trash {
+    color: crimson;
+}
+
+
+#toast-container>.toast-info {
+    font-size: 16px;
+    font-family: "Lexend";
+    font-style: normal;
+    background-color: rgb(155, 155, 255);
+}
+
+
+#toast-container>.toast-error {
+    font-size: 16px;
+    font-family: "Lexend";
+    font-style: normal;
+    background-color: crimson;
+}
+
+#toast-container>.toast-warning {
+    font-size: 16px;
+    font-family: "Lexend";
+    font-style: normal;
+    background-color: rgb(0, 40, 63);
+}
+
+.mat-form-field.mat-form-field-invalid .mat-form-field-label {
+    margin-top: 10px;
+}
+
+.mat-form-field-appearance-legacy .mat-form-field-label {
+    margin-top: 10px;
+    font-family: "Lexend";
+    font-weight: 400;
+    color: #000000;
+}
+
+.mat-form-field-type-mat-date-range-input .mat-form-field-infix {
+    margin-top: -15px;
+    margin-left: -5px;
+    /* margin-left: -10px; */
+}
+
+
+.otp-input {
+    margin-left: 10px;
+    outline-color: #d6dbe7;
+    border: solid 1px #d6dbe7;
+}
+
+.ng-otp-input-wrapper>input {
+    border: solid 1px #d6dbe7;
+}
+
+.mat-form-field-infix>span>label>span {
+    display: none;
+}
+
+.mat-form-field-appearance-legacy .mat-form-field-underline {
+    height: 2px;
+    background: #868f96;
+}
+
+.ng-otp-input-wrapper>.otp-input {
+    border: #d6dbe7;
+}
+
+
+.custom-editor .ql-image {
+    display: none;
+}
+
+.ql-image {
+    display: none !important;
+
+}
+
+.pagination {
+    justify-content: end !important;
+}
+
+
+.mat-form-field-appearance-legacy .mat-form-field-underline {
+    display: none !important;
+
+}
+
+
+
+.mat-form-field-appearance-legacy .mat-form-field-underline {
+    display: none !important;
+}
+
+/* nb-datepicker */
+
+
+
+@media screen and (min-width: 500px) {
+    .ng-otp-input-wrapper {
+        margin-left: 64px;
+    }
+}
+
+@media screen and (min-width: 00px) and (max-width: 299px) {
+    .ng-otp-input-wrapper {
+        margin-left: -16px;
+    }
+}
+
+@media screen and (min-width: 351px) and (max-width: 419px) {
+    .ng-otp-input-wrapper {
+        margin-left: 20px;
+    }
+}
+
+@media screen and (min-width: 300px) and (max-width: 350px) {
+    .ng-otp-input-wrapper {
+        margin-left: 0px;
+    }
+}
+
+@media screen and (min-width: 420px) and (max-width: 499px) {
+    .ng-otp-input-wrapper {
+        margin-left: 4px;
+    }
+}

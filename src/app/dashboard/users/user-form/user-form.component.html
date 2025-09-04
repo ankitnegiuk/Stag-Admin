@@ -1,0 +1,328 @@
+<div class="baseclass ">
+    <div class="row p-4">
+        <div class="col-lg-6 col-md-6 col-sm-6 col-12">
+            <h2 class="h2" *ngIf="Editing==false">Add User</h2>
+            <h2 class="h2" *ngIf="Editing==true">Edit User Details</h2>
+        </div>
+        <div class="rowClass col-lg-4 col-md-4 col-sm-3 col-6">
+            <button *ngIf="Editing==false" class="btn btn-dark topbtn px-4 py-2" data-bs-toggle="modal"
+                data-bs-target="#staticBackdrop">Upload Excel and Submit</button>
+        </div>
+        <div class="rowClass col-lg-2 col-md-2 col-sm-3 col-6 mb-4">
+            <button class="btn btn-dark topbtn px-4 py-2" (click)="submit()">Done</button>
+            <!-- <button class="btn btn-dark px-4 py-2" *ngIf="Editing==true" (click)="update()">Done</button> -->
+        </div>
+    </div>
+    <hr style="border: 2px solid #D6DBE7;">
+    <div class="p-4">
+        <form [formGroup]="userForm">
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">First Name</label>
+                    <input type="text" formControlName="firstName" class="form-control">
+                    <div *ngIf="submitted && f['firstName'].errors" class="error">
+                        <div *ngIf="f['firstName'].errors['required']">First Name is required</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" formControlName="lastName" class="form-control">
+                    <div *ngIf="submitted && f['lastName'].errors" class="error">
+                        <div *ngIf="f['lastName'].errors['required']">Last Name is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 mb-3">
+                    <label class="form-label">Company Name (Optional)</label>
+                    <input type="text" formControlName="companyName" class="form-control">
+                    <!-- <div *ngIf="submitted && f['companyName'].errors" class="error">
+                        <div *ngIf="f['companyName'].errors['required']">Company Name is required</div>
+                    </div> -->
+                </div>
+                <div class="col-sm-12 mb-3" *ngIf="this.Editing==false">
+                    <label class="form-label">Select Owner</label>
+                    <ng-select [items]="firstNameandLastName" class="userSelect" formControlName="owners" name="owners"
+                        (change)="SelectOwner()">
+                    </ng-select>
+
+                    <div *ngIf="submitted && f['owners'].errors" class="error">
+                        <div *ngIf="f['owners'].errors['required']">Owner is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">Job Position (Optional)</label>
+                    <input type="text" formControlName="jobPosition" class="form-control">
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">City (Optional)</label>
+                    <input type="text" formControlName="city" class="form-control">
+                    <div *ngIf="submitted && f['city'].errors" class="error">
+                        <div *ngIf="f['city'].errors['required']">City is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 mb-3" *ngIf="!Editing">
+                    <label class="form-label">E-Mail Address</label>
+                    <input type="text" formControlName="email" class="form-control" email />
+                    <div *ngIf="submitted && f['email'].errors" class="error">
+                        <div *ngIf="f['email'].errors['required']">E-Mail is required</div>
+                        <div *ngIf="f['email'].errors['pattern']">E-Mail is invalid</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 mb-4" *ngIf="Editing">
+                    <label class="form-label">Email</label>
+                    <div class="card">
+                        <div class="card-body custom-card">
+                            {{email}}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 mb-4">
+                    <label class="form-label">Phone Number</label>
+                    <input type="text" formControlName="phone" class="form-control"
+                        (input)="onPhoneInputChange($event)">
+                    <div *ngIf="submitted && f['phone'].errors" class="error">
+                        <div *ngIf="f['phone'].errors['required']">Phone Number is required</div>
+                        <div *ngIf="f['phone'].errors['pattern']">Phone number should contain 8 to 16 digits</div>
+                        <div *ngIf="f['phone'].errors['invalidInput']">Invalid phone number format. Phone number should
+                            contain 8 to 16 digits</div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="p-3">
+                    <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <label class="form-label">Bio (Optional)</label>
+                            <textarea name="textarea" id="textarea" formControlName="bio" cols="30" name="bio"
+                                rows="4"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="socialHeading">Social Media links (Optional)</h2>
+
+            <div class="row">
+                <div class="col-sm-4 mb-4">
+                    <label class="form-label">Facebook</label>
+                    <input type="text" formControlName="faceBook" class="form-control">
+                </div>
+                <div class="col-sm-4 mb-3">
+                    <label class="form-label">WhatsApp</label>
+                    <input type="text" formControlName="whatsApp" class="form-control">
+                </div>
+
+                <div class="col-sm-4 mb-4">
+                    <label class="form-label">Instagram</label>
+                    <input type="text" formControlName="instagram" class="form-control">
+                </div>
+            </div>
+            <div class="row">
+
+                <div class="col-sm-4 mb-3">
+                    <label class="form-label">LinkedIn</label>
+                    <input type="text" formControlName="linkedIn" class="form-control">
+                </div>
+
+                <div class="col-sm-4 mb-4">
+                    <label class="form-label">PayPal</label>
+                    <input type="text" formControlName="payPal" class="form-control">
+                </div>
+
+                <div class="col-sm-4 mb-3">
+                    <label class="form-label">Twitter</label>
+                    <input type="text" formControlName="twitter" class="form-control">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-4 mb-4">
+                    <label class="form-label">Spotify</label>
+                    <input type="text" formControlName="spotify" class="form-control">
+                </div>
+
+                <div class="col-sm-4 mb-3">
+                    <label class="form-label">Pinterest</label>
+                    <input type="text" formControlName="pinterest" class="form-control">
+                </div>
+
+                <div class="col-sm-4 mb-4">
+                    <label class="form-label">Soundcloud</label>
+                    <input type="text" formControlName="soundcloud" class="form-control">
+                </div>
+            </div>
+            <div class="row">
+
+                <div class="col-sm-4 mb-3">
+                    <label class="form-label">Discord</label>
+                    <input type="text" formControlName="discord" class="form-control">
+                </div>
+
+                <div class="col-sm-4 mb-4">
+                    <label class="form-label">Tiktok</label>
+                    <input type="text" formControlName="tiktok" class="form-control">
+                </div>
+
+                <div class="col-sm-4 mb-3">
+                    <label class="form-label">Twitch</label>
+                    <input type="text" formControlName="twitch" class="form-control">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-4 mb-4">
+                    <label class="form-label">Booking.com</label>
+                    <input type="text" formControlName="bookingCom" class="form-control">
+                </div>
+
+                <div class="col-sm-4 mb-3">
+                    <label class="form-label">Tripadvisor</label>
+                    <input type="text" formControlName="tripadvisor" class="form-control">
+                </div>
+                <div class="col-sm-4 mb-4">
+                    <label class="form-label">Airbnb</label>
+                    <input type="text" formControlName="airBnb" class="form-control">
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-sm-4 mb-4">
+                    <label class="form-label">Snapchat</label>
+                    <input type="text" formControlName="snapChat" class="form-control">
+                </div>
+                <!-- <div class="col-sm-4 mb-3">
+                    <label class="form-label">Onlyfans</label>
+                    <input type="text" formControlName="onlyFans" class="form-control">
+                </div> -->
+                <div class="col-sm-4 mb-4">
+                    <label class="form-label">Reddit</label>
+                    <input type="text" formControlName="reddit" class="form-control">
+                </div>
+                <div class="col-sm-4 mb-3">
+                    <label class="form-label">Myspace</label>
+                    <input type="text" formControlName="mySpace" class="form-control">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 mb-4">
+                    <label class="form-label">Website</label>
+                    <input type="text" formControlName="website" class="form-control">
+                </div>
+            </div>
+        </form>
+
+        <div class="row mainDiv" *ngIf="comapnyOwner==2">
+            <div>
+                <label class="form-label">Company Profile Template</label>
+            </div>
+            <div class="col-sm-6">
+                <div class="mb-3">
+                    <div class="card-body form-control custom-control" *ngIf="ceva==0">Default</div>
+                    <div class="card-body form-control custom-control" *ngIf="ceva==1">Ceva</div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="text-center">
+                    <button class="btn btn-dark" #cevaValue (click)="changesCeva(0)" *ngIf="ceva==1">Add default
+                        template</button>
+
+                    <button class="btn btn-dark" #cevaValue1 (click)="changesCeva(1)" *ngIf="ceva==0">Add ceva
+                        template</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-6 text-center mb-3">
+            <h3 class="socialHeading">Upload Banner Image</h3>
+            <div>
+                <label class="hoverable" for="fileInput2">
+                    <img *ngIf="!showApiBanner"
+                        [ngClass]="{'uploadImg':!showCloseBanner,'customBanner':showCloseBanner}"
+                        [src]="bannerURL ? bannerURL : 'assets/images/user/demo.png'">
+                    <img *ngIf="showApiBanner" class="customBanner" [src]="imgBaseUrl + UserData?.bannerImage">
+                </label>
+                <input id="fileInput2" [disabled]="showCloseBanner" accept="image/png, image/jpeg" type='file'
+                    (change)="onSelectFile2($event)">
+            </div>
+            <div class="btn btn-dark my-3" *ngIf="showCloseBanner" (click)="removeCompanyBanner()">Remove Banner</div>
+        </div>
+        <div class="col-sm-6 text-center">
+            <h3 class="socialHeading">Upload Profile Image</h3>
+            <div>
+                <label class="hoverable" for="fileInput">
+                    <img *ngIf="!showApiProfileImage"
+                        [ngClass]="{'uploadImg':!showCloseProfileImage,'customBanner':showCloseProfileImage}"
+                        [src]="profileImageUrl ? profileImageUrl : 'assets/images/user/demo.png'">
+                    <img *ngIf="showApiProfileImage" class="customBanner" [src]="imgBaseUrl + UserData?.profileImage">
+                </label>
+                <input id="fileInput" [disabled]="showCloseProfileImage" accept="image/png, image/jpeg" type='file'
+                    (change)="onSelectFile($event)">
+            </div>
+            <div class="btn btn-dark my-3" *ngIf="showCloseProfileImage" (click)="removeProfileImage()">Remove Profile
+                Image
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" id="ModalClose" class="btn-close" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-title uploadtext text-center">Upload User File</div>
+            <div class="modal-body mx-3">
+                <div class="container px-5">
+                    <div class="cardx text-center p-3">
+                        <label class="hoverable" for="fileInput1">
+                            <img class="uploadImg" src="assets/images/buy now/upload.png">
+                        </label>
+                        <input id="fileInput1" (change)="addFile($event)"
+                            accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                            type='file'>
+                        <h3 *ngIf="!excelName.length">Browse File</h3>
+                        <h3 *ngIf="excelName.length">{{excelName}}</h3>
+                    </div>
+                    <form [formGroup]="excelForm">
+                        <div class="col-sm-12 mb-3">
+                            <label class="form-label">Select Owner</label>
+                            <ng-select [items]="firstNameandLastName" class="userSelect" formControlName="owners"
+                                name="owners" (change)="SelectOwnerExcel()">
+                            </ng-select>
+
+                            <div *ngIf="submitted1 && f1['owners'].errors" class="error">
+                                <div *ngIf="f1['owners'].errors['required']">Owner is required</div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <!-- aria-label="Close" data-bs-dismiss="modal" -->
+            <div class="modal-footer mx-3">
+                <button type="button" class="uploadFile px-5 py-3 text-white" (click)="checkUpload()"
+                    [disabled]="dissableUploadButton==true">Submit</button>
+            </div>
+            <div class="mb-3 text-center mx-3"> <span class=""><img src="assets/images/buy now/download.png"
+                        width="16px" alt=""></span> Download Dummy File <span style="color:#2C71F6"
+                    class="text-decoration-underline point" (click)="downloadDummyFile()">Download</span></div>
+        </div>
+    </div>
+</div>
+
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" [fullScreen]="true" color="white" type="ball-circus"
+    [fullScreen]="true">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>

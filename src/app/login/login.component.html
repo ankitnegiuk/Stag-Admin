@@ -1,0 +1,54 @@
+<nb-layout>
+    <nb-layout-column>
+        <nb-card>
+            <nb-card-header style="margin-bottom: -67px; margin-top: 12px;">
+                <h2 id="title" class="title">Admin Login</h2>
+            </nb-card-header>
+            <nb-card-body style="margin: 25px;">
+                <form (ngSubmit)="myform.form.valid && onSubmit(model)" #myform="ngForm" aria-labelledby="title">
+                   
+                    <div class="form-group col">
+                        <input type="text" name="email" class="customForm" [(ngModel)]="model.email" #email="ngModel"
+                            placeholder="Email" [ngClass]="{ 'is-invalid': myform.submitted && email.invalid }"
+                            required email  />
+                        <div *ngIf="myform.submitted && email.invalid" class="invalid-feedback">
+                            <div *ngIf="email.errors?.['required']">Email is required</div>
+                            <div *ngIf="email.errors?.['email']">
+                                Invalid Email
+                            </div>
+                        </div>
+                    </div>
+                        <div>
+                            <input [type]="show ? 'text' : 'password'" name="password" class="customForm"
+                                placeholder="Password" [(ngModel)]="model.password" #password="ngModel"
+                                [ngClass]="{ 'is-invalid': myform.submitted && password.invalid }" required
+                               />
+                               <i *ngIf="show" (click)="togglePassword();" class="fa-sharp fa-solid fa-eye pass" style="margin-left: -39px;"></i>
+                               <i *ngIf="!show" (click)="togglePassword();" class="fa-solid fa-eye-slash pass1" style="margin-left: -40px;"></i>
+
+                            <div *ngIf="myform.submitted && password.invalid" class="invalid-feedback">
+                                <div *ngIf="password.errors?.['required']">Password is required</div>
+                            </div> 
+                        </div>
+                        <!-- <div class="mt-2 form-check custom-checkbox">
+                            <input [(ngModel)]="checkboxFlag" type="checkbox"/>fghdh
+
+                            <input type="checkbox" class="form-check-input" id="exampleCheck1" (click)="rememberMe()" [ngClass]="{'form-check-input2':checked==true}">
+                            <label class="form-check-label" for="exampleCheck1" [translate]="'LOGIN.REMEMBERME'"></label>
+                            <a class="form-check-label forgot" (click)="toForgotPassword(model)" [translate]="'LOGIN.FORGOTPASSWORD'"></a>
+                        </div> -->
+                    <div class="form-control-group accept-group">
+                        <nb-checkbox name="rememberMe" class="rememberMe" #checked (click)="rememberMe()" >Remember me</nb-checkbox>
+                        <p class="forgot" style="cursor: pointer;" (click)="toForgotPassword(model)">Forgot Password</p>
+                    </div>
+                    <button nbButton shape="semi-round" fullWidth size="large" style="background-color: #373939; color: white; font-family: 'Lexend';
+                                font-weight: 400; text-transform: none; margin-bottom: 5px;" color="black">
+                        Log in
+                    </button>
+                </form>
+            </nb-card-body>
+        </nb-card>
+
+    </nb-layout-column>
+</nb-layout>
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" [fullScreen] = "true" color="white" type="ball-circus" [fullScreen] = "true"><p style="color: white" > Loading... </p></ngx-spinner>

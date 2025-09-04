@@ -1,0 +1,353 @@
+.baseclass {
+  background: #ffffff !important;
+  border-radius: 10px !important;
+}
+
+.h2 {
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 38px;
+  color: #b6996c;
+}
+.form-control {
+  background-color: #f7f9fb !important;
+}
+input {
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 400;
+}
+
+
+.addBtn {
+  background-color: #b6996c;
+  border-radius: 10px;
+  border: 0px;
+  text-decoration: none;
+  color: white;
+  padding: 11px 27px;
+  font-family: "Lexend";
+  font-size: 15px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.form-select {
+  background-color: #f7f9fb !important;
+}
+p {
+  font-family: "Lexend";
+  font-size: 15px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+table,
+th,
+td {
+  border: 1px solid #d6dbe7 !important;
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 25px;
+  /* identical to box height */
+  letter-spacing: 0.03em;
+}
+
+.center {
+  margin: auto !important;
+}
+
+.text-left {
+  text-align: left !important;
+}
+
+.cardImg {
+  width: 128px;
+  height: 77px;
+}
+.ImpersonalClass {
+  display: none;
+}
+
+.name {
+  color: white;
+  position: absolute;
+}
+
+.name1 {
+  top: 0%;
+  left: 58%;
+  transform: translate(-183%, 66%);
+  text-align: -webkit-left;
+}
+
+.name2 {
+  top: 0%;
+  left: 50%;
+  transform: translate(-50%, 66%);
+}
+
+.name3 {
+  top: 0%;
+  right: 0%;
+  transform: translate(-26%, 66%);
+}
+
+.name4 {
+  top: 51%;
+  left: 0%;
+  transform: translate(20%, -50%);
+}
+
+.name5 {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.name6 {
+  top: 51%;
+  right: 0%;
+  transform: translate(-26%, -50%);
+}
+
+.name7 {
+  bottom: 0%;
+  left: 0%;
+  transform: translate(20%, -66%);
+}
+
+.name8 {
+  bottom: 0%;
+  left: 50%;
+  transform: translate(-50%, -66%);
+}
+
+.name9 {
+  bottom: 0%;
+  right: 0%;
+  transform: translate(-26%, -66%);
+}
+
+.logo {
+  position: absolute;
+}
+
+.logo1 {
+  top: -5%;
+  left: 68%;
+  transform: translate(-183%, 66%);
+  text-align: -webkit-left;
+}
+
+.logo2 {
+  top: -5%;
+  left: 50%;
+  transform: translate(-50%, 66%);
+}
+
+.logo3 {
+  top: -5%;
+  right: -22%;
+  transform: translate(-80%, 66%);
+}
+
+.logo4 {
+  top: 50%;
+  left: -5%;
+  transform: translate(20%, -50%);
+}
+
+.logo5 {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.logo6 {
+  top: 50%;
+  right: -4%;
+  transform: translate(-26%, -50%);
+}
+
+.logo7 {
+  bottom: 4%;
+  transform: translate(20%, -50%);
+  left: -1%;
+}
+
+.logo8 {
+  bottom: 4%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.logo9 {
+  bottom: 4%;
+  right: -4%;
+  transform: translate(-26%, -50%);
+}
+.nfc {
+  position: absolute;
+}
+
+/* .nfc1 {
+  top: 0%;
+  left: 16%;
+  transform: translate(-183%, 66%);
+  text-align: -webkit-left;
+}
+
+.nfc2 {
+  top: 0%;
+  left: 50%;
+  transform: translate(-50%, 66%);
+}
+
+.nfc3 {
+  top: 0%;
+  right: 2%;
+  transform: translate(-80%, 66%);
+}
+
+.nfc4 {
+  top: 50%;
+  left: 5%;
+  transform: translate(20%, -50%);
+}
+
+.nfc5 {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.nfc6 {
+  top: 50%;
+  right: 5%;
+  transform: translate(-26%, -50%);
+}
+
+.nfc7 {
+  bottom: 3%;
+  left: 5%;
+  transform: translate(20%, -50%);
+}
+
+.nfc8 {
+  bottom: 3%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.nfc9 {
+  bottom: 3%;
+  right: 5%;
+  transform: translate(-26%, -50%);
+} */
+
+.nfc1 {
+  margin-top: -10px;
+  margin-left: -5px;
+}
+
+
+
+.nfc3 {
+  margin-top: -10px;
+  margin-left: 232px;
+}
+
+
+
+.nfc7 {
+  margin-top: 120px;
+  margin-left: -5px;
+
+}
+
+
+.nfc9 {
+  margin-top: 120px;
+  margin-left: 232px;
+}
+
+
+.qr {
+  position: absolute;
+}
+
+.qr1 {
+  top: -11%;
+  left: 39%;
+  transform: translate(-183%, 66%);
+  margin-top: 8px;
+  text-align: -webkit-left;
+}
+
+.qr2 {
+  top: -11%;
+  left: 50%;
+  transform: translate(-50%, 66%);
+  margin-top: 8px;
+}
+
+.qr3 {
+  top: -11%;
+  right: -8%;
+  transform: translate(-80%, 66%);
+  margin-top: 8px;
+}
+
+.qr4 {
+  top: 50%;
+  left: 2%;
+  transform: translate(20%, -50%);
+}
+
+.qr5 {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.qr6 {
+  top: 50%;
+  right: 2%;
+  transform: translate(-26%, -50%);
+}
+
+.qr7 {
+  bottom: -4%;
+  left: 3%;
+  transform: translate(20%, -50%);
+}
+
+.qr8 {
+  bottom: -5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.qr9 {
+  bottom: -5%;
+  right: 2%;
+  transform: translate(-26%, -50%);
+}
+
+@media screen and (min-width: 992px) {
+  .inputclass {
+    padding-right: 0;
+    padding-left: 24px;
+  }
+}
+
+@media screen and (min-width: 992px) and (max-width:1040px) {
+  .topbtn {
+    padding: 0;
+  }
+}

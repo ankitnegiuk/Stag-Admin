@@ -1,0 +1,287 @@
+.baseclass {
+    background: #ffffff !important;
+    border-radius: 10px !important;
+  }
+  
+  .h2 {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 38px;
+    color: #b6996c;
+  }
+  
+  select {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    /* font-size: 20px; */
+  }
+  .btn-dark {
+    border-radius: 10px;
+    float: right;
+  }
+  
+  .form-select {
+    background-color: #f7f9fb !important;
+  }
+  
+  .form-control {
+    background-color: #f7f9fb !important;
+  }
+  
+  .box {
+    border: 1px solid #d6dbe7;
+    border-radius: 4px;
+  }
+  
+  .smallBox {
+    border: 1px solid #d6dbe7;
+    border-radius: 5px;
+  }
+  
+  .custom-card {
+    margin-bottom: 20px;
+    background-color: #f7f9fb;
+  }
+  
+  
+  .button-end {
+    text-align: end;
+  }
+  
+  p {
+    font-family: "Lexend";
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 25px;
+    letter-spacing: 0.03em;
+  }
+  
+  .px1 {
+    font-family: Lexend;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 30px;
+    letter-spacing: 0.1em;
+    text-align: left;
+  }
+  
+  label {
+    font-family: "Lexend";
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 25px;
+    letter-spacing: 0.03em;
+    text-align: left;
+  }
+  
+  .card-body {
+    /* height: 50px;
+      width: 200px; */
+    border-radius: 4px;
+  }
+  
+  .title-text {
+    font-family: "Lexend";
+    font-weight: 400;
+  }
+  .error {
+    color: red;
+}
+  #textarea {
+    font-family: "Lexend";
+    font-weight: 400;
+    width: 100%;
+    background-color: #f7f9fb !important;
+    border: 1px solid #ced4da;
+    padding: 12px;
+    border-radius: 5px;
+  }
+
+  #card-text-id {
+    text-align: center;
+    margin-top: 2px;
+  }
+  
+  .black {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    border-color: #000000;
+    color: #ffffff;
+    background-color: #000000;
+    margin: 10px;
+    box-shadow: none;
+    border: 1px solid;
+    height: 50px;
+    border-radius: 12px;
+}
+
+.black:focus {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    border-color: #000000;
+    color: #ffffff;
+    border-radius: 12px;
+    background-color: #000000;
+    margin: 10px;
+    box-shadow: none;
+}
+
+.FlexDesign1{
+padding: 20px;
+}
+
+
+.custom-box {
+  max-width: 200px;
+  padding: 5px;
+  padding-top: 15px;
+  border: 2px dashed;
+  border-radius: 10px;
+  border-color: #A0A0A0;
+  position: relative;
+}
+
+.uploadHeading {
+  font-family: "Lexend";
+  font-size: 22px;
+  font-weight: 500;
+  text-align: left;
+  color: black;
+}
+
+
+.upload {
+  width: 100px;
+  position: relative;
+}
+
+
+.upload .round {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #00B4FF;
+  width: 32px;
+  height: 32px;
+  line-height: 33px;
+  text-align: center;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+
+input[type=file]::-webkit-file-upload-button {
+  cursor: pointer;
+}
+
+.custom-box .btn {
+  border: 1px solid #00B4FF;
+  background: #00B4FF;
+  width: 111px;
+  height: 32px;
+  line-height: 33px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.custom-box .btn input[type='file'] {
+  position: absolute;
+  transform: scale(2);
+  opacity: 0;
+}
+
+input[type=file]::-webkit-file-upload-button {
+  cursor: pointer;
+}
+
+.custom-file-input {
+  color: transparent;
+  margin-left: 47px;
+}
+
+.custom-file-input::-webkit-file-upload-button {
+  visibility: hidden;
+}
+
+.custom-file-input::before {
+  content: 'Select Photo';
+  color: white;
+  display: inline-block;
+  background: #38ADF6;
+  border-radius: 3px;
+  padding: 5px 8px;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  cursor: pointer;
+  font-size: 10pt;
+}
+
+.custom-file-input:hover::before {
+  border-color: black;
+}
+
+.custom-file-input:active {
+  outline: 0;
+}
+
+.custom-file-input:active::before {
+  background: -webkit-linear-gradient(top, #e3e3e3, #f9f9f9);
+}
+
+.circle {
+  cursor: pointer;
+  width: 25px;
+  height: 25px;
+  background-color: white;
+  position: relative;
+  border: 1px solid black;
+  border-radius: 50%;
+  margin-left: 86px;
+  margin-bottom: -14px;
+}
+
+.close {
+  position: absolute;
+  margin-left: 8px;
+  margin-top: 1px;
+}
+
+.uploadedImg {
+  max-width: 100%;
+  height: auto;
+}
+
+.BoxHeadingDiv {
+  text-align: center;
+}
+
+.mainBox{
+padding-left: 36px;
+}
+
+/* .custom-editor .ql-image {
+  display: none;
+}
+.ql-image{
+  display: none !important;
+
+} */
+
+
+@media screen and (min-width:992px) {
+  .FlexDesign{
+    display: flex;
+}
+}
+@media screen and (max-width:992px) {
+
+.black{
+  width: 191px;
+
+}
+}

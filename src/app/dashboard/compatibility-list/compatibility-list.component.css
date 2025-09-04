@@ -1,0 +1,68 @@
+.baseclass {
+    background: #FFFFFF!important;
+    border-radius: 10px!important;
+}
+
+.h2 {
+    font-family: 'Lexend';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 38px;
+    color: #B6996C;
+}
+
+.addBtn {
+    background-color: #b6996c;
+    border-radius: 10px;
+    border: 0px;
+    text-decoration: none;
+    color: white;
+    padding: 11px 27px;
+    font-family: "Lexend";
+    font-size: 15px;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+.form-select {
+    background-color: #F7F9FB!important;
+}
+
+table,
+th,
+td {
+    border: 1px solid #D6DBE7!important;
+    font-family: 'Lexend';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 25px;
+    /* identical to box height */
+    letter-spacing: 0.03em;
+}
+
+.center {
+    margin: auto!important;
+}
+
+p {
+    font-family: 'Lexend';
+    font-size: 16px;
+    font-weight: 400;
+}
+
+
+.dropdown-toggle::after {
+    display: none;
+}
+
+
+.text-left {
+    text-align: left!important;
+}
+
+.cardImg {
+    width: 128px;
+    height: 77px;
+}

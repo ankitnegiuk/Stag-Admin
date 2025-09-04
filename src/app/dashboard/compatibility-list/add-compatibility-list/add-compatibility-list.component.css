@@ -1,0 +1,124 @@
+.container {
+    background: #FFFFFF !important;
+    border-radius: 10px !important;
+}
+
+.h2 {
+    font-family: 'Lexend';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 38px;
+    color: #B6996C;
+}
+
+.btn-dark {
+    border-radius: 10px;
+    /* float: right; */
+    margin-left: -12px;
+
+}
+
+.form-select {
+    background-color: #F7F9FB !important;
+}
+
+.form-control {
+    background-color: #F7F9FB !important;
+}
+
+.box {
+    border: 1px solid #D6DBE7;
+    border-radius: 4px;
+}
+
+.smallBox {
+    border: 1px solid #D6DBE7;
+    border-radius: 5px;
+}
+
+/* .customCard {
+    background-color: black;
+    width: 300px;
+    height: 184px;
+    border-radius: 10px;
+    position: relative;
+    padding: 15px;
+} */
+.custom-card {
+    margin-bottom: 20px;
+    background-color: #F7F9FB;
+}
+.device-card{
+    display: flex; 
+    justify-content: space-between;
+}
+.custom-card1{
+    margin: 5px;
+    width: 28px;
+    margin-top: 3px;
+}
+.dtype {
+    border: 0px;
+}
+
+.dtype1{
+    border: 0px;
+}
+
+.button-end {
+    text-align: end;
+
+}
+
+p {
+    font-family: 'Lexend';
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 25px;
+    letter-spacing: 0.03em;
+    text-align: left;
+
+}
+
+.px1 {
+    font-family: Lexend;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 30px;
+    /* letter-spacing: 0.1em; */
+    text-align: left;
+}
+
+
+label {
+    font-family: 'Lexend';
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 25px;
+    letter-spacing: 0.03em;
+    text-align: left;
+
+}
+
+.card-body {
+    /* height: 50px;
+    width: 200px; */
+    border-radius: 4px;
+}
+.error {
+    color: red;
+}
+#input {
+    font-family: 'Lexend';
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 23px;
+    letter-spacing: 0em;
+    text-align: left;
+}
+
+#card-text-id {
+    text-align: center;
+    margin-top: 2px;
+}

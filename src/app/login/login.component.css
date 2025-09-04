@@ -1,0 +1,220 @@
+.title {
+  left: 632px;
+  top: 390px;
+  font-family: "Lexend";
+  font-style: normal;
+  font-size: 26px;
+  line-height: 50px;
+  font-weight: 500;
+  color: #000000;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+mat-placeholder-required mat-form-field-required-marker ng-tns-c271-0 ng-star-inserted {
+  display: none;
+}
+
+input.mat-input-element {
+  margin-top: 20px;
+}
+
+label {
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+nb-checkbox {
+  margin-left: 20px;
+}
+
+.mat-form-field-appearance-legacy>.mat-form-field-underline {
+  height: 2px;
+}
+
+.forgot {
+  font-weight: 500;
+  font-family: "Lexend";
+  font-size: 14px;
+  margin-right: 25px;
+  margin-top: 4px;
+  color: #000000;
+}
+
+
+
+.accept-group {
+  margin-top: 15px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+::-webkit-input-placeholder {
+  font-family: "Lexend";
+  color: #000000;
+}
+
+nb-card {
+  border-radius: 20px;
+}
+
+nb-card-header {
+  text-align: -webkit-center;
+  border-bottom: none;
+}
+
+.customForm {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  border: none;
+  border-bottom: 2px solid black;
+  background: transparent;
+  color: black;
+}
+
+.pass {
+  position: absolute;
+  margin-top: 23px;
+  margin-left: -29px;
+}
+
+.pass1 {
+  position: absolute;
+  margin-top: 23px;
+  margin-left: -30px;
+}
+
+/* mat-label {
+    margin-top: 10px;
+    left: 20px;
+    font-family: Lexend;
+    font-weight: 400;
+    color: #000000;
+  } */
+
+nb-layout {
+  color: #fff;
+  background-image: url("../../assets/images/back2");
+  background-size: 100%;
+  background-size: cover;
+  background-color: none;
+  background-position: center center;
+}
+
+.my-icon {
+  z-index: 1;
+  position: relative;
+}
+
+nb-layout {
+  display: flex;
+  justify-content: center;
+}
+
+/* @media screen and (min-width:381px) and (max-width:499px) {
+
+    nb-card {
+        width: 400px;
+        margin-top: 260px;
+    }
+} */
+
+@media screen and (min-width: 500px) and (max-width: 750px) {
+  nb-card {
+    width: 465px;
+    margin-top: 110px;
+  }
+}
+
+@media screen and (min-width: 300px) and (max-width: 499px) {
+  nb-card {
+    margin-top: 110px;
+  }
+
+  nb-checkbox {
+    margin-left: 0px;
+  }
+
+  .forgot {
+    margin-right: 0px;
+  }
+
+  .accept-group {
+    display: block;
+  }
+}
+
+@media screen and (min-width: 751px) and (max-width: 800px) {
+  nb-card {
+    width: 500px;
+    margin-top: 110px;
+  }
+}
+
+@media screen and (min-width: 801px) and (max-width: 1000px) {
+  nb-card {
+    width: 500px;
+    margin-top: 110px;
+  }
+}
+
+@media screen and (min-width: 1001px) {
+  nb-card {
+    width: 500px;
+    margin-top: 90px;
+  }
+}
+
+@media screen and (min-width: 1201px) {
+  nb-card {
+    width: 500px;
+    margin-top: 105px;
+  }
+}
+
+@media screen and (min-width: 00px) and (max-width: 299px) {
+  nb-layout {
+    display: inline-flex;
+    justify-content: center;
+    height: 108vh;
+  }
+
+  nb-card {
+    width: 260px;
+    margin-top: 110px;
+  }
+
+  nb-checkbox {
+    margin-left: 0px;
+  }
+
+  .forgot {
+    margin-right: 0px;
+  }
+
+  .accept-group {
+    display: block;
+  }
+}
+
+@media screen and (min-width: 300px) and (max-width: 499px) {
+
+  .accept-group {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  nb-checkbox {
+    margin-left: 0px;
+  }
+
+  .forgot {
+    margin-left: 24px;
+  }
+
+}

@@ -1,0 +1,92 @@
+<div class="baseclass p-4">
+    <div class="row">
+        <div class="col-lg-2 col-md-12 col-sm-12 col-12">
+            <h2 class="h2">BLOGS</h2>
+        </div>
+        <div class="col-lg-4 col-md-6 col-sm-6 col-12 mb-4 mb-md-0 text-end">
+            <select class="form-select" [(ngModel)]="select" #language="ngModel" aria-label="Default select example" (change)="Searching(language.value)">
+                <option [selected] value="">English FAQ</option>
+                <option value="pl">Polish FAQ</option>
+            </select>
+        </div>
+        <div class="col-lg-4 col-md-6 col-sm-6 col-12 mb-4 mb-md-4 text-end" style="margin-bottom: 20px;">
+            <select class="form-select" [(ngModel)]="select1" #cardType="ngModel" aria-label="Default select example" (change)="Searching1(select1)">
+                <option selected value="">All Blogs</option>
+                <option value="1">Active Blogs</option>
+                <option value="2">Inactive Blogs</option>
+            </select>
+        </div>
+        <div class="col-lg-2 col-md-12 col-sm-12 col-12 mb-4 text-end">
+            <button class="addBtn" (click)="redirect()">Add BLOG</button>
+        </div>
+    </div>
+    <div class="row p-3 table-responsive" style="overflow: auto">
+        <table class="table text-center ">
+            <thead>
+                <tr>
+                    <th>S.No.</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Author Name</th>
+                    <th>Date</th>
+                    <th>Last Update</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of BlogData | paginate: {itemsPerPage: 10, currentPage: page,totalItems: total
+                    }, let i = index">
+                    <th>{{ (page - 1) * count + i + 1 }}</th>
+                    <td class="text-left"> {{data.title}}</td>
+                    <td class="text-left">{{data.description}}
+                    </td>
+                    <td>{{data.author}}
+                    </td>
+                    <td class="text-date"> {{data.createdAt | date}}</td>
+                    <td class="text-date"> {{data?.updatedAt | date}}</td>
+
+                    <td (click)="openDetail(data._id)" style="cursor: pointer; text-align: -webkit-center;">
+                        <i class="fas fa-pen"></i>
+                    </td>
+                    <td (click)="confirmDeleteBox(data._id, data)" style="cursor: pointer; text-align: -webkit-center;">
+                        <i class="fa-solid fa-trash"></i>
+                    </td>
+                    <td>
+                        <div class="dropdown">
+                            <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    
+                                    {{data.status==1? 'Active':'Inactive'}}
+                                </button>
+                            <ul class="dropdown-menu dropdown-menu-end " aria-labelledby="dropdownMenu2">
+                                <li (click)="onAction(data._id, 1 )">
+                                    <p class="dropdown-item" *ngIf="data.status==2">Active</p>
+                                </li>
+                                <li (click)="onAction(data._id, 2 )">
+                                    <p class="dropdown-item" *ngIf="data.status==1">Inactive</p>
+                                </li>
+                            </ul>
+
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <pagination-controls class="pagination" [responsive]="true" (pageChange)="pageChanged($event)" previousLabel="Prev" nextLabel="Next"></pagination-controls>
+    </div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" [fullScreen]="true" color="white" type="ball-circus" [fullScreen]="true">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>

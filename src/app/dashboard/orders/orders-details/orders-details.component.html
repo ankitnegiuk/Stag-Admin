@@ -1,0 +1,595 @@
+<div class="baseclass">
+  <div class="row p-2" *ngIf="UserIdPresent == true">
+    <div class="col-lg-12 col-md-12 col-sm-12 Heading-pic">
+      <img *ngIf="ProfileImage" class="dummypic" [src]="ProfileImage" loading="lazy" alt="Image Not avialiable" />
+      <img *ngIf="!ProfileImage" class="dummypic" src="assets/images/placeholder.jpg" />
+
+      <div class="col-lg-12 col-md-12 col-sm-12" style="margin-top: 20px; margin-left: 20px">
+        <div>
+          <p class="name">{{ Name }}</p>
+          <p class="position">{{ Job }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="p-4" *ngIf="UserIdPresent == true">
+    <div class="table-responsive" style="overflow: auto">
+      <table class="table" id="#table" style="border-bottom-width: none">
+        <tbody>
+          <tr>
+            <td *ngIf="UserOrderDetails.cardType <= 2">Card Holder E-Mail</td>
+            <td *ngIf="UserOrderDetails.cardType > 2">Owner E-Mail</td>
+            <td>{{ model.email }}</td>
+          </tr>
+          <tr>
+            <td>Shipping Address E-Mail</td>
+            <td *ngIf="UserOrderDetails">
+              {{ UserOrderDetails.shippingAddress.email }}
+            </td>
+          </tr>
+          <tr>
+            <td>Phone No</td>
+            <td *ngIf="UserOrderDetails">{{ model.phoneNo }}</td>
+          </tr>
+          <tr>
+            <td>Order Date</td>
+            <td *ngIf="UserOrderDetails">{{ UserOrderDetails.createdAt | date:"d MMM, y"}}</td>
+          </tr>
+          <tr *ngIf="model.company.length > 0">
+            <td>company</td>
+            <td *ngIf="UserOrderDetails">{{ model.company }}</td>
+          </tr>
+
+          <tr>
+            <td>City</td>
+            <td *ngIf="UserOrderDetails">{{ model.city }}</td>
+          </tr>
+          <tr>
+            <td>Bio</td>
+            <td *ngIf="UserOrderDetails">{{ model.bio }}</td>
+          </tr>
+          <tr>
+            <td>Shipping Address</td>
+            <td *ngIf="UserOrderDetails">{{ model.shippingAddress }}</td>
+          </tr>
+          <tr>
+            <td>Shipping Address Name</td>
+            <td *ngIf="UserOrderDetails">{{ model.shippingName }}</td>
+          </tr>
+          <tr>
+            <td>Quantity</td>
+            <td *ngIf="UserOrderDetails">{{ model.quantity }}</td>
+          </tr>
+          <tr>
+            <td>Order Number</td>
+            <td *ngIf="UserOrderDetails">{{ UserOrderDetails.orderNo }}</td>
+          </tr>
+          <tr *ngIf="UserOrderDetails?.shippingAddress?.vatNumber?.length>0">
+            <td>VAT Number</td>
+            <td *ngIf="UserOrderDetails">{{ model.vatNumber }}</td>
+          </tr>
+          <tr>
+            <td>Shipping Method</td>
+            <td *ngIf="UserOrderDetails">{{ model.shippingMethod }}</td>
+          </tr>
+          <tr>
+            <td>Shipping Amount</td>
+            <td *ngIf="UserOrderDetails">{{ model.shippingAmount }} {{UserOrderDetails.currency}}</td>
+          </tr>
+          <tr *ngIf="model.couponType">
+            <td>Coupon Type</td>
+            <td *ngIf="UserOrderDetails">{{ model.couponType }}</td>
+          </tr>
+          <tr *ngIf="model.couponCode">
+            <td>Coupon Code</td>
+            <td *ngIf="UserOrderDetails">{{ model.couponCode }}</td>
+          </tr>
+          <tr *ngIf="model.discount">
+            <td>Coupon Discount</td>
+            <td *ngIf="UserOrderDetails">{{ model.discount }}</td>
+          </tr>
+          <tr>
+            <td>Total Price</td>
+            <td *ngIf="UserOrderDetails">{{ UserOrderDetails.totalPrice }} {{UserOrderDetails.currency}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="p-4" *ngIf="UserIdPresent == false">
+    <div class="table-responsive" style="overflow: auto">
+      <table class="table" id="#table" style="border-bottom-width: none">
+        <tbody>
+          <tr>
+            <td class="tdHeading">Card Holder E-Mail</td>
+            <td>{{ UserOrderDetails.cardHolderEmail }}</td>
+          </tr>
+          <tr>
+            <td class="tdHeading">Shipping Address E-Mail</td>
+            <td>{{ UserOrderDetails.shippingAddress.email }}</td>
+          </tr>
+          <tr>
+            <td class="tdHeading">Order Date</td>
+            <td *ngIf="UserOrderDetails">{{ UserOrderDetails.createdAt | date:"d MMM, y"}}</td>
+          </tr>
+
+          <tr>
+            <td class="tdHeading">Shipping Address</td>
+            <td>{{ model.shippingAddress }}</td>
+          </tr>
+          <tr>
+            <td class="tdHeading">Shipping Address Name</td>
+            <td>{{ model.shippingName }}</td>
+          </tr>
+          <tr>
+            <td class="tdHeading">Quantity</td>
+            <td>{{ model.quantity }}</td>
+          </tr>
+          <tr>
+            <td class="tdHeading">Order Number</td>
+            <td *ngIf="UserOrderDetails">{{ UserOrderDetails.orderNo }}</td>
+          </tr>
+          <tr *ngIf="UserOrderDetails?.shippingAddress?.vatNumber?.length>0">
+            <td class="tdHeading">VAT Number</td>
+            <td *ngIf="UserOrderDetails">{{ model.vatNumber }}</td>
+          </tr>
+          <tr>
+            <td class="tdHeading">Shipping Method</td>
+            <td *ngIf="UserOrderDetails">{{ model.shippingMethod }}</td>
+          </tr>
+          <tr>
+            <td class="tdHeading">Shipping Amount</td>
+            <td *ngIf="UserOrderDetails">{{ model.shippingAmount }} {{UserOrderDetails.currency}}</td>
+          </tr>
+          <tr *ngIf="model.couponType">
+            <td class="tdHeading">Coupon Type</td>
+            <td *ngIf="UserOrderDetails">{{ model.couponType }}</td>
+          </tr>
+          <tr *ngIf="model.couponCode">
+            <td class="tdHeading">Coupon Code</td>
+            <td *ngIf="UserOrderDetails">{{ model.couponCode }}</td>
+          </tr>
+          <tr *ngIf="model.discount">
+            <td class="tdHeading">Coupon Discount</td>
+            <td *ngIf="UserOrderDetails">{{ model.discount }}</td>
+          </tr>
+          <tr>
+            <td class="tdHeading">Total Price</td>
+            <td *ngIf="UserOrderDetails">{{ UserOrderDetails.totalPrice }} {{UserOrderDetails.currency}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="p-4" *ngIf="UserOrderDetails && UserOrderDetails.cardType == 4">
+    <div class="table-responsive" style="overflow: auto">
+      <table class="table" id="#table" style="border-bottom-width: none">
+        <thead>
+          <tr class="tdHeading1">
+            <th scope="col">E-Mail</th>
+            <th scope="col">Name</th>
+            <th scope="col">Role</th>
+            <th scope="col">Download</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of personalCards">
+            <td>{{ item.email }}</td>
+            <td>{{ item.name }}</td>
+            <td>
+              <p *ngIf="item.role == 1">User</p>
+              <p *ngIf="item.role == 2">Manager</p>
+            </td>
+            <td>
+              <button type="button" class="black" style="margin: 0px" (click)="openModal(item._id)">
+                Download
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h4 class="form-label" *ngIf="UserIdPresent != undefined" style="text-align: center">
+    Product Image Front & Back
+  </h4>
+
+  <div class="content divToDownload col-lg-12 col-md-12 col-sm-12 col-mb-12 col-xl-12 col-12" id="htmlData1"
+    *ngIf="UserOrderDetails && UserOrderDetails.cardDesign">
+    <div *ngIf="!UserOrderDetails.cardDesign.customCardDesign">
+      <div class="customCard3" [style.background-color]="cardDesign.frontColor">
+
+        <!-- <div class="Qr5" *ngIf="UserOrderDetails.cardDesign.deleteQrCode == 1 && UserOrderDetails.qrPath">
+          <img *ngIf="UserOrderDetails.cardType == 3 " [src]="imgBaseUrl + UserOrderDetails.qrPath" width="46px" alt=""
+            [ngStyle]="{'margin-left':UserOrderDetails.cardDesign.frontQrMarginLeft,'margin-top':UserOrderDetails.cardDesign.frontQrMarginTop}" />
+        </div> -->
+
+        <div class="top1" *ngFor="let i of [1, 2, 3]" [ngClass]="getOuterClass(i)">
+          <div class="nfc" *ngIf="
+              CheckPosition1(i, 'nfcPosition', cardDetails) &&
+              UserOrderDetails.cardDesign.deleteNfc == 1
+            " [ngClass]="CheckPosition1(i, 'nfcPosition', cardDetails)">
+            <svg width="30" height="30" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" [ngClass]="{
+                nfc1: cardDetails.nfcPosition == 'topLeft',
+                nfc3: cardDetails.nfcPosition == 'topRight',
+                nfc7: cardDetails.nfcPosition == 'bottomLeft',
+                nfc9: cardDetails.nfcPosition == 'bottomRight'
+              }">
+              <path d="M13 18C15.5 20.5 15.8 25.7 13 28.5" stroke="black" [style.stroke]="cardDesign.nfcColor"
+                stroke-width="3" stroke-linecap="round" />
+              <path d="M18 15C21.7706 18.8095 22.223 26.7333 18 31" stroke="black" [style.stroke]="cardDesign.nfcColor"
+                stroke-width="3" stroke-linecap="round" />
+              <path d="M23 13C28.0274 18 28.6307 28.4 23 34" stroke="black" [style.stroke]="cardDesign.nfcColor"
+                stroke-width="3" stroke-linecap="round" />
+              <path d="M28 10C34.2843 16.1905 35.0384 29.0667 28 36" stroke="black" [style.stroke]="cardDesign.nfcColor"
+                stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="nfc" *ngIf="UserOrderDetails.cardDesign.deleteNfc == 0" style="display: none"></div>
+
+          <div class="name" *ngIf="CheckPosition(i, 'namePosition', cardDetails)"
+            [ngClass]="CheckPosition(i, 'namePosition', cardDetails)">
+            <span [ngClass]="{
+                lh: i == 3,
+                name7: cardDetails.namePosition == 'bottomCenter',
+                name4: cardDetails.namePosition == 'midCenter',
+                name2: cardDetails.namePosition == 'topCenter'
+              }" *ngIf="UserOrderDetails.cardType != 4" [ngStyle]="{
+                'font-size':
+                  cardDesign.fontSize == 'Standard' ? '16px' : '14px',
+                color: cardDesign.nfcColor,
+                'font-family':cardDesign.fontStyle
+              }">{{ cardDesign.yourName }}</span>
+            <span [ngClass]="{ lh: i == 3 }" *ngIf="UserOrderDetails.cardType == 4" [ngStyle]="{
+                'font-size':
+                  cardDesign.fontSize == 'Standard' ? '16px' : '14px',
+                'color': cardDesign.nfcColor,
+                'font-family':cardDesign.fontStyle
+               
+              }">Your Name</span>
+          </div>
+          <div class="" *ngIf="
+              CheckPositionLogo(i, 'logoPosition', cardDetails) &&
+              cardDesign.uploadLogo &&
+              cardDesign.deleteFrontLogo == 1
+            " [ngClass]="CheckPositionLogo(i, 'logoPosition', cardDetails)">
+            <img *ngIf="cardDesign.uploadLogo" [ngStyle]="{ width: cardDesign.logoSize, 
+              'margin-top':cardDesign.frontCustomLogoMarginTop,'margin-right':cardDesign.frontCustomLogoMarginRight,
+              'margin-bottom':cardDesign.frontCustomLogoMarginBottom
+              ,'margin-left':cardDesign.frontCustomLogoMarginLeft }" [src]="imgBaseUrl + cardDesign.uploadLogo"
+              loading="lazy" onerror="this.src='assets/images/products/stag 2.png';" [ngClass]="{
+                vabtm: i == 3,
+                logoPos: logoPos,
+                logoPos2: logoPos2
+
+              }" />
+            <!-- style="margin-top: -24px;" -->
+          </div>
+          <div class="logo"
+            *ngIf="CheckPositionLogo(i, 'logoPosition', cardDetails) && !cardDesign.uploadLogo && cardDesign.deleteFrontLogo == 1"
+            [ngClass]="CheckPositionLogo(i, 'logoPosition', cardDetails)">
+            <img *ngIf="!cardDesign.uploadLogo" width="100px" [ngStyle]="{ width: cardDesign.logoSize }"
+              src="assets/images/products/stag.png " [ngClass]="{
+                          vabtm: i == 3}" />
+          </div>
+
+          <div *ngIf="UserOrderDetails.cardDesign.deleteQrCode == 1">
+            <div class="qr" *ngIf="CheckPositionQr(i, 'QRPosition', cardDetails) && !UserOrderDetails.qrPath"
+              [ngClass]="CheckPositionQr(i, 'QRPosition', cardDetails)">
+              <img *ngIf="UserOrderDetails.cardType == 4" src="assets/images/buy now/qr.png" width="46px" alt=""
+                [ngClass]="{
+                              qr2: UserOrderDetails.cardDetails.QRPosition == 'topCenter',
+                              qr3: UserOrderDetails.cardDetails.QRPosition == 'topRight',
+                              qr4: UserOrderDetails.cardDetails.QRPosition == 'midLeft',
+                              qr5: UserOrderDetails.cardDetails.QRPosition == 'midCenter',
+                              qr6: UserOrderDetails.cardDetails.QRPosition == 'midRight',
+                              qr7: UserOrderDetails.cardDetails.QRPosition == 'bottomLeft',
+                              qr8:
+                                UserOrderDetails.cardDetails.QRPosition == 'bottomCenter',
+                              qr9: UserOrderDetails.cardDetails.QRPosition == 'bottomRight'
+                            }" />
+            </div>
+            <div class="qr" *ngIf="CheckPositionQr(i, 'QRPosition', cardDetails) && UserOrderDetails.qrPath"
+              [ngClass]="CheckPositionQr(i, 'QRPosition', cardDetails)">
+              <img *ngIf="UserOrderDetails.cardType == 1 || UserOrderDetails.cardType == 2 "
+                [src]="imgBaseUrl + UserOrderDetails.qrPath" width="46px" alt="" [ngClass]="{
+                              qr2: UserOrderDetails.cardDetails.QRPosition == 'topCenter',
+                              qr3: UserOrderDetails.cardDetails.QRPosition == 'topRight',
+                              qr4: UserOrderDetails.cardDetails.QRPosition == 'midLeft',
+                              qr5: UserOrderDetails.cardDetails.QRPosition == 'midCenter',
+                              qr6: UserOrderDetails.cardDetails.QRPosition == 'midRight',
+                              qr7: UserOrderDetails.cardDetails.QRPosition == 'bottomLeft',
+                              qr8:
+                                UserOrderDetails.cardDetails.QRPosition == 'bottomCenter',
+                              qr9: UserOrderDetails.cardDetails.QRPosition == 'bottomRight'
+                            }" />
+            </div>
+
+
+          </div>
+          <div class="qr" *ngIf="UserOrderDetails.cardDesign.deleteQrCode == 0" style="display: none"></div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="UserOrderDetails && UserOrderDetails.cardDesign.customCardDesign">
+      <div class="customCard4">
+
+        <div class="Qr5 overwrite" *ngIf="UserOrderDetails.cardDesign.deleteQrCode == 1 && !UserOrderDetails.qrPath">
+          <img *ngIf="UserOrderDetails.cardType == 4 " src="assets/images/buy now/qr.png" width="46px" alt=""
+            [ngStyle]="{'margin-left':UserOrderDetails.cardDesign.frontQrMarginLeft,'margin-top':UserOrderDetails.cardDesign.frontQrMarginTop}" />
+        </div>
+
+        <!-- <div class="Qr5 overwrite" *ngIf="UserOrderDetails.cardDesign.deleteQrCode == 1 && UserOrderDetails.qrPath">
+          <img *ngIf="UserOrderDetails.cardType == 4 " [src]="imgBaseUrl + UserOrderDetails.qrPath" width="46px" alt=""
+            [ngStyle]="{'margin-left':UserOrderDetails.cardDesign.frontQrMarginLeft,'margin-top':UserOrderDetails.cardDesign.frontQrMarginTop}" />
+        </div> -->
+
+        <img [src]="imgBaseUrl + UserOrderDetails.cardDesign.customCardDesign"
+          style="width: 100%; height: 100%; border-radius: 7px" alt="" />
+      </div>
+    </div>
+
+    <!-- ********************Back Card*************** -->
+    <!-- logo9: cardDesign.backLDLogo == 1 -->
+
+    <div class="productBack" *ngIf="!UserOrderDetails.cardDesign.backCardDesign" style="margin-top: 50px">
+      <div class="customCard3" [style.background-color]="cardDesign.backColor">
+        <div class="" *ngIf="cardDesign.backQr == 1 && cardDesign.backUploadLogo == 2 && cardDesign.deleteBackLogo==1"
+          [ngClass]="{
+                    displayNone: cardDesign.backLDLogo == 0,
+                    logoback: cardDesign.backLDLogo == 1
+                  }">
+          <img *ngIf="cardDesign.backLogo" width="100px" class="backuploadLogopoition"
+            [ngStyle]="{ width: cardDesign.backLogoSize }" [src]="imgBaseUrl + cardDesign.backLogo" loading="lazy"
+            onerror="this.src='assets/images/products/stag 2.png';" />
+
+          <img *ngIf="!cardDesign.backLogo" width="100px" class="logo9" [ngStyle]="{ width: cardDesign.backLogoSize }"
+            src="assets/images/products/stag.png " />
+        </div>
+        <div *ngIf="cardDesign.backQr == 1 && cardDesign.backUploadLogo == 1 && cardDesign.deleteBackLogo==1" [ngClass]="{
+                        displayNone: cardDesign.backLDLogo == 0,
+                        logoback: cardDesign.backLDLogo == 1 }">
+
+          <img *ngIf="cardDesign.backLogo" width="100px" class="backuploadLogopoition" [ngStyle]="{ width: cardDesign.backLogoSize,
+                      right :cardDesign.backCustomLogoRight,
+                      bottom :cardDesign.backCustomLogoBottom}" [src]="imgBaseUrl + cardDesign.backLogo" loading="lazy"
+            onerror="this.src='assets/images/products/stag 2.png';" />
+
+          <img *ngIf="!cardDesign.backLogo" width="100px" class="logo9" [ngStyle]="{ width: cardDesign.backLogoSize }"
+            src="assets/images/products/stag.png " />
+        </div>
+
+        <div *ngIf="
+                      cardDesign.backQr == 0 &&
+                      cardDesign.backUploadLogo == 1 &&
+                      cardDesign.deleteBackLogo == 1
+                    " [ngClass]="{
+                      displayNone: cardDesign.backLDLogo == 0,
+                      logoback: cardDesign.backLDLogo == 1 }">
+
+
+          <img *ngIf="cardDesign.backLogo" width="100px" class="logo5" [ngStyle]="{ 'width': cardDesign.backLogoSize }"
+            [src]="imgBaseUrl + cardDesign.backLogo" loading="lazy"
+            onerror="this.src='assets/images/products/stag 2.png';" />
+
+          <img *ngIf="!cardDesign.backLogo" width="100px" class="logo5" [ngStyle]="{ 'width': cardDesign.backLogoSize }"
+            src="assets/images/products/stag.png " />
+        </div>
+
+        <div class="" *ngIf="
+                    cardDesign.backQr == 0 &&
+                    cardDesign.deleteBackLogo == 1 &&
+                    cardDesign.backUploadLogo == 2
+                    ">
+
+          <img *ngIf="cardDesign.backLogo" width="100px" [ngStyle]="{ 'width': cardDesign.backLogoSize }" class="logo5"
+            [src]="imgBaseUrl + cardDesign.backLogo" loading="lazy" style="height: auto"
+            onerror="this.src='assets/images/products/stag 2.png';" />
+
+        </div>
+
+        <div class="qrA" *ngIf="cardDesign.backQr == 1 && cardDesign.deleteBackLogo == 1" [ngClass]="{
+                  qr1: cardDesign.backQr == 1}">
+
+          <img *ngIf="UserOrderDetails.cardType == 4" src="assets/images/buy now/qr.png" width="46px" alt="" />
+          <img *ngIf="UserOrderDetails.cardType != 4" [src]="imgBaseUrl + UserOrderDetails.qrPath" width="46px"
+            alt="" />
+        </div>
+
+        <div class="qrA1" *ngIf="cardDesign.backQr == 1 && cardDesign.deleteBackLogo == 0">
+          <!-- [ngClass]="{ qr1: cardDesign.backQr == 1 }" -->
+          <img *ngIf="UserOrderDetails.cardType == 4" class="qr5" src="assets/images/buy now/qr.png" width="46px"
+            alt="" />
+          <img *ngIf="UserOrderDetails.cardType != 4" class="qr5" [src]="imgBaseUrl + UserOrderDetails.qrPath"
+            width="46px" alt="" />
+        </div>
+
+        <!-- ******************Changes For impersonal Qr Code****************** -->
+
+        <!-- <div class="Qr5" *ngIf="UserOrderDetails.cardDesign.customQr == 1 && cardDetails.cardType == 3">
+                    <img *ngIf="UserOrderDetails.cardDetails.cardType == 3" [src]="imgBaseUrl + UserOrderDetails.qrPath" width="46px" alt="" [ngStyle]="{'margin-left':cardDesign.backQrMarginLeft,'margin-bottom':cardDesign.backQrMarginTop}" />
+                </div> -->
+
+        <!-- ****************************************************************** -->
+
+      </div>
+
+
+    </div>
+
+
+    <div *ngIf="UserOrderDetails.cardDesign.backCardDesign" style="margin-top: 50px">
+      <div class="customCard4">
+
+        <div class="Qr5 overwrite" *ngIf="UserOrderDetails.cardDesign.customQr == 1 && cardDetails.cardType == 4">
+          <img *ngIf="UserOrderDetails.cardDetails.cardType == 4" src="assets/images/buy now/qr.png" width="46px" alt=""
+            [ngStyle]="{'margin-left':cardDesign.backQrMarginLeft,'margin-top':cardDesign.backQrMarginTop}" />
+        </div>
+
+
+        <img [src]="imgBaseUrl + UserOrderDetails.cardDesign.backCardDesign"
+          style="width: 100%; height: 100%; border-radius: 7px" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <!-- <div
+    class="content col-lg-12 col-md-12 col-sm-12 col-mb-12 col-xl-12 col-12"
+    id="htmlData1"
+    *ngIf="UserOrderDetails && !UserOrderDetails.cardDesign"
+    style="margin-top: 20px"
+  >
+    <div class="customCard3" style="margin-bottom: 20px">
+      <div
+        class="top1"
+        *ngFor="let i of [1, 2, 3]"
+        [ngClass]="getOuterClass(i)"
+      >
+        <div
+          class="nfc"
+          *ngIf="CheckPosition(i, 'nfcPosition', cardDetails)"
+          [ngClass]="CheckPosition(i, 'nfcPosition', cardDetails)"
+        >
+          <svg
+            width="30"
+            height="30"
+            viewBox="0 0 46 46"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            [ngClass]="{
+              nfc1: cardDetails.nfcPosition == 'topLeft',
+              nfc3: cardDetails.nfcPosition == 'topRight',
+              nfc7: cardDetails.nfcPosition == 'bottomLeft',
+              nfc9: cardDetails.nfcPosition == 'bottomRight'
+            }"
+          >
+            <path
+              d="M13 18C15.5 20.5 15.8 25.7 13 28.5"
+              stroke="black"
+              [style.stroke]="nfcStatciColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <path
+              d="M18 15C21.7706 18.8095 22.223 26.7333 18 31"
+              stroke="black"
+              [style.stroke]="nfcStatciColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <path
+              d="M23 13C28.0274 18 28.6307 28.4 23 34"
+              stroke="black"
+              [style.stroke]="nfcStatciColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <path
+              d="M28 10C34.2843 16.1905 35.0384 29.0667 28 36"
+              stroke="black"
+              [style.stroke]="nfcStatciColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <div
+          class="logo"
+          *ngIf="CheckPositionLogo(i, 'logoPosition', cardDetails)"
+          [ngClass]="CheckPositionLogo(i, 'logoPosition', cardDetails)"
+        >
+          <img
+            src="assets/images/products/stag.png"
+            loading="lazy"
+            width="110px"
+            onerror="this.src='assets/images/products/stag 2.png';"
+            [ngClass]="{ vabtm: i == 3 }"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="customCard3">
+      <div class="">
+        <img
+          class="logo5"
+          src="assets/images/products/stag.png"
+          width="110px"
+          loading="lazy"
+          onerror="this.src='assets/images/products/stag 2.png';"
+        />
+      </div>
+    </div>
+  </div> -->
+
+  <div class="row" *ngIf="statuskey == 1 && UserOrderDetails">
+    <div class="bottomflexbutton" style="margin-top: 10px">
+      <div class="orderdispatch">
+        <p class="action">Action</p>
+        <div class="col-lg-12 col-md-12 col-sm-12 col-mb-12 col-12 col-xl-12">
+          <button type="button" class="done" (click)="confirmDispatch(2)">
+            Dispatch
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="UserOrderDetails.cardDetails.cardType != 4">
+        <p class="action1">Download PDF</p>
+        <div class="col-lg-12 col-md-12 col-sm-12 col-mb-12 col-12 col-xl-12">
+          <button type="button" class="black" (click)="openModal(undefined)">
+            Download
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row" *ngIf="statuskey == 2 && UserOrderDetails">
+    <div class="bottomflexbutton" style="margin-top: 10px">
+      <div>
+        <p class="action2">Status</p>
+        <h5 type="button" class="donestatus">Dispatched</h5>
+        <div *ngIf="UserOrderDetails.cardActivationOtp"
+          class="col-lg-12 col-md-12 col-sm-12 col-mb-12 col-12 col-xl-12 resendmainclass">
+          <button type="button" class="resendotp" (click)="ResendOtp()">
+            Re-Send Otp
+          </button>
+        </div>
+      </div>
+
+      <!-- *ngIf="UserOrderDetails.cardType == 1 || UserOrderDetails.cardType == 2" -->
+
+      <div *ngIf="UserOrderDetails.cardActivationOtp" class="downlodclass">
+        <p class="action3">Download PDF</p>
+        <div class="col-lg-12 col-md-12 col-sm-12 col-mb-12 col-12 col-xl-12">
+          <button type="button" class="black1" (click)="openModal(undefined)">
+            Download
+          </button>
+        </div>
+      </div>
+      <div *ngIf="
+          !UserOrderDetails.cardActivationOtp &&
+          (UserOrderDetails.cardDetails.cardType == 1 ||
+            UserOrderDetails.cardDetails.cardType == 2)
+        ">
+        <p class="action1">Download PDF</p>
+        <div class="col-lg-12 col-md-12 col-sm-12 col-mb-12 col-12 col-xl-12">
+          <button type="button" class="black" (click)="openModal(undefined)">
+            Download
+          </button>
+        </div>
+      </div>
+      <div *ngIf="UserOrderDetails.cardType == 3">
+        <p class="action1">Download PDF</p>
+        <div class="col-lg-12 col-md-12 col-sm-12 col-mb-12 col-12 col-xl-12">
+          <button type="button" class="black" (click)="openModal(undefined)">
+            Download
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

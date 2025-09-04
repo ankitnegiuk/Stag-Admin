@@ -1,0 +1,16 @@
+@forward '@nebular/theme/styles/theming';
+@use '@nebular/theme/styles/theming' as *;
+@use '@nebular/theme/styles/themes/default';
+
+$nb-enable-css-custom-properties: true; // <-- enable css custom properties
+
+@use '@nebular/auth/styles/globals' as *;
+
+@include nb-install() {
+  @include nb-theme-global();
+  @include nb-auth-global(); // append the install mixin inside of the nb-install
+} ;
+
+.nb-theme-default nb-layout>.layout {
+  background-color:none;
+}

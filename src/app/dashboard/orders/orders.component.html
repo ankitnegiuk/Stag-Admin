@@ -1,0 +1,126 @@
+<div class="baseclass p-4">
+    <div class="row">
+        <div class="col-lg-4 col-md-3 col-sm-3 col-6">
+            <h2 class="h2">Orders</h2>
+        </div>
+        <div class="inputclass col-lg-3 col-md-12 col-sm-12 col-12 text-end" style="margin-bottom: 20px">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="Enter Order No. or E-mail " name="search" #search
+                    [(ngModel)]="SearchInput" (keyup)="onFilterKeySearch()" />
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6 col-6 mb-4 mb-md-0 text-end">
+            <select class="form-select" [(ngModel)]="select" #cardType="ngModel" aria-label="Default select example"
+                (change)="Searching(select)">
+                <option selected value="">All Orders</option>
+                <option value="1">Custom Products</option>
+                <option value="2">Standard Products</option>
+                <option value="3">Impersonal Products</option>
+                <option value="4">Personal Products</option>
+            </select>
+        </div>
+        <div class="col-lg-2 col-md-6 col-sm-6 col-6 mb-4 text-end">
+            <button class="addBtn" (click)="Toadd()">Add Orders</button>
+        </div>
+    </div>
+    <div class="card mt-3">
+        <div class="card-body">
+            <div class="table-responsive" style="overflow: auto">
+                <table class="table" id="#table">
+                    <thead style="text-align: -webkit-center">
+                        <tr>
+                            <th scope="col">Order Number</th>
+                            <th scope="col">Card Type</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Shipping Address</th>
+                            <th scope="col">Quantity</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Sent Otp</th>
+                            <th scope="col">Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody style="text-align: -webkit-center">
+                        <tr (dblclick)="ToDetails(item._id)" *ngFor="
+                let item of orderData
+                  | paginate
+                    : {
+                        itemsPerPage: 20,
+                        currentPage: page,
+                        totalItems: total
+                      };
+                let i = index
+              ">
+                            <!-- <th>{{ (page - 1) * count + i + 1 }}</th> -->
+
+                            <td [ngClass]="{'highlight':item?.orderStatus == 1}">{{ item?.orderNo }}</td>
+                            <td>
+                                <p [ngClass]="{'highlight':item?.orderStatus == 1}"
+                                    *ngIf="item?.cardDetails.cardType == 1">Custom Products</p>
+                                <p [ngClass]="{'highlight':item?.orderStatus == 1}"
+                                    *ngIf="item?.cardDetails.cardType == 2">Standard Products</p>
+                                <p [ngClass]="{'highlight':item?.orderStatus == 1}"
+                                    *ngIf="item?.cardDetails.cardType == 3">
+                                    Impersonal Products
+                                </p>
+                                <p [ngClass]="{'highlight':item?.orderStatus == 1}"
+                                    *ngIf="item?.cardDetails?.cardType == 4">Personal Products</p>
+                            </td>
+                            <td [ngClass]="{'highlight':item?.orderStatus == 1}">{{ item?.cardHolderEmail }}</td>
+                            <td [ngClass]="{'highlight':item?.orderStatus == 1}"
+                                *ngIf="item?.shippingAddress?.apartment?.length > 0">
+                                {{ item?.shippingAddress?.address }},{{ item?.shippingAddress?.apartment }}, {{
+                                item?.shippingAddress?.city }}, {{ item?.shippingAddress?.country }}, {{
+                                item?.shippingAddress?.postalCode }}
+                            </td>
+                            <td [ngClass]="{'highlight':item?.orderStatus == 1}"
+                                *ngIf="item?.shippingAddress?.apartment?.length == 0">
+                                {{ item?.shippingAddress?.address }}, {{ item?.shippingAddress?.city }}, {{
+                                item?.shippingAddress?.country }}, {{ item?.shippingAddress?.postalCode }}
+                            </td>
+                            <td>
+                                <p [ngClass]="{'highlight':item?.orderStatus == 1}" *ngIf="item?.quantity">{{
+                                    item.quantity }}</p>
+                                <p [ngClass]="{'highlight':item?.orderStatus == 1}" *ngIf="!item?.quantity">1</p>
+                            </td>
+                            <td [ngClass]="{'highlight':item?.orderStatus == 1}">{{ item?.totalPrice | number : ".2-2" }}
+                                {{item.currency}}</td>
+                            <td>
+                                <p [ngClass]="{'highlight':item?.orderStatus == 1}" class="response"
+                                    *ngIf="item?.orderStatus == 2">Dispatched</p>
+                                <p [ngClass]="{'highlight':item?.orderStatus == 1}" class="PendingClass"
+                                    *ngIf="item?.orderStatus == 1">
+                                    Pending
+                                </p>
+                            </td>
+                            <td *ngIf="item?.orderStatus == 2 && item?.cardActivationOtp">
+                                {{ item.cardActivationOtp }}
+                            </td>
+                            <td *ngIf="item?.orderStatus == 2 && !item?.cardActivationOtp">
+                                {{ " " }}
+                            </td>
+                            <td [ngClass]="{'highlight':item.orderStatus == 1}"
+                                *ngIf="item.orderStatus == 1 && !item.cardActivationOtp">
+                                {{ " " }}
+                            </td>
+                        
+                            <td>
+                                <button type=" click" class="dropdown-item deleteBtn" name="openModal" id="openModal"
+                                (click)="confirmDeleteBox(item._id)">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <pagination-controls class="pagination" [responsive]="true" (pageChange)="pageChanged($event)"
+                    previousLabel="Prev" nextLabel="Next"></pagination-controls>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" [fullScreen]="true" color="white" type="ball-circus"
+    [fullScreen]="true">
+    <p style="color: white">Loading...</p>
+</ngx-spinner>

@@ -1,0 +1,152 @@
+<div class="baseclass p-4">
+    <div class="row">
+        <div class="col-lg-4 col-md-3 col-sm-3 col-6">
+            <h2 class="h2">Products</h2>
+        </div>
+        <div class="inputclass col-lg-3 col-md-12 col-sm-12 col-12 text-end" style="margin-bottom: 20px">
+            <div class="input-group">
+                <input type="texbaseclasst" class="form-control" placeholder="Heading Name" name="search" #search
+                    [(ngModel)]="SearchInput" (keyup)="onFilterKeySearch()" />
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6 col-6 mb-4 mb-md-0 text-end">
+            <select class="form-select" [(ngModel)]="select" #cardType="ngModel" aria-label="Default select example"
+                (change)="Searching(select)">
+                <option selected value="">All Products</option>
+                <option value="1">Custom Products</option>
+                <option value="2">Standard Products</option>
+                <option value="3">Impersonal Products</option>
+                <option value="4">Personal Products</option>
+            </select>
+        </div>
+        <div class="topbtn col-lg-2 col-md-6 col-sm-6 col-6 mb-4 text-end">
+            <button class="addBtn" (click)="redirect()">Add Product</button>
+        </div>
+    </div>
+    <div class="row p-3 table-responsive" style="overflow: auto">
+        <table class="table text-center">
+            <thead>
+                <tr>
+                    <th>Card Type</th>
+                    <th>Heading</th>
+                    <!-- <th>Description</th> -->
+                    <th>Price in EURO</th>
+                    <th>Price in PLN</th>
+                    <th>Price in USD</th>
+                    <th>Product Image</th>
+                    <th>Action</th>
+                    <th>Edit</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="
+            let product of ProductData
+              | paginate
+                : { itemsPerPage: 20, currentPage: page, totalItems: total }
+          ">
+                    <td>
+                        <p *ngIf="product.cardType == 1">Custom Products</p>
+                        <p *ngIf="product.cardType == 2">Standard Products</p>
+                        <p *ngIf="product.cardType == 3">Impersonal Products</p>
+                        <p *ngIf="product.cardType == 4">Personal Products</p>
+                    </td>
+                    <td>{{ product.heading }}</td>
+                    <!-- <td class="text-left">{{ product.description }}</td> -->
+                    <td>{{ product.price }}</td>
+                    <td *ngIf="product.plnPrice">{{ product?.plnPrice }}</td>
+                    <td *ngIf="!product.plnPrice"> </td>
+                    <td *ngIf="product.usdPrice">{{ product?.usdPrice }}</td>
+                    <td *ngIf="!product.usdPrice"> </td>
+                    <td> 
+                        <div class="card" style="
+                background: black;
+                width: 296px;
+                height: 180px;
+                border-radius: 10px;
+              ">
+                            <div class="card-body">
+                                <div class="name" [ngClass]="{
+                    ImpersonalClass: product.namePosition == '',
+                    name1: product.namePosition == 'topLeft',
+                    name2: product.namePosition == 'topCenter',
+                    name3: product.namePosition == 'topRight',
+                    name4: product.namePosition == 'midLeft',
+                    name5: product.namePosition == 'midCenter',
+                    name6: product.namePosition == 'midRight',
+                    name7: product.namePosition == 'bottomLeft',
+                    name8: product.namePosition == 'bottomCenter',
+                    name9: product.namePosition == 'bottomRight'
+                  }">
+                                    Your Name
+                                </div>
+
+                                <div class="logo" [ngClass]="{
+                    logo1: product.logoPosition == 'topLeft',
+                    logo2: product.logoPosition == 'topCenter',
+                    logo3: product.logoPosition == 'topRight',
+                    logo4: product.logoPosition == 'midLeft',
+                    logo5: product.logoPosition == 'midCenter',
+                    logo6: product.logoPosition == 'midRight',
+                    logo7: product.logoPosition == 'bottomLeft',
+                    logo8: product.logoPosition == 'bottomCenter',
+                    logo9: product.logoPosition == 'bottomRight'
+                  }">
+                                    <img src="assets/images/products/stag.png" width="100px" alt="" />
+                                </div>
+
+                                <div class="qr" [ngClass]="{
+                    ImpersonalClass: product.QRPosition == '',
+                    qr1: product.QRPosition == 'topLeft',
+                    qr2: product.QRPosition == 'topCenter',
+                    qr3: product.QRPosition == 'topRight',
+                    qr4: product.QRPosition == 'midLeft',
+                    qr5: product.QRPosition == 'midCenter',
+                    qr6: product.QRPosition == 'midRight',
+                    qr7: product.QRPosition == 'bottomLeft',
+                    qr8: product.QRPosition == 'bottomCenter',
+                    qr9: product.QRPosition == 'bottomRight'
+                  }">
+                                    <img src="assets/images/buy now/qr.png" alt="" width="50px" />
+                                </div>
+
+                                <div class="nfc">
+                                    <!-- [ngClass]="{'nfc1':product.nfcPosition == 'topLeft','nfc2':product.nfcPosition == 'topCenter','nfc3':product.nfcPosition == 'topRight','nfc4':product.nfcPosition == 'midLeft','nfc5':product.nfcPosition == 'midCenter','nfc6':product.nfcPosition == 'midRight','nfc7':product.nfcPosition == 'bottomLeft','nfc8':product.nfcPosition == 'bottomCenter','nfc9':product.nfcPosition == 'bottomRight'}" -->
+                                    <svg width="30" height="30" viewBox="0 0 46 46" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg" [ngClass]="{
+                                            nfc1: product.nfcPosition == 'topLeft',
+                                            nfc3: product.nfcPosition == 'topRight',
+                                            nfc7: product.nfcPosition == 'bottomLeft',
+                                            nfc9: product.nfcPosition == 'bottomRight'
+                                        }">
+                                        <path d="M13 18C15.5 20.5 15.8 25.7 13 28.5" stroke="black"
+                                            [style.stroke]="nfcStatciColor" stroke-width="3" stroke-linecap="round" />
+                                        <path d="M18 15C21.7706 18.8095 22.223 26.7333 18 31" stroke="black"
+                                            [style.stroke]="nfcStatciColor" stroke-width="3" stroke-linecap="round" />
+                                        <path d="M23 13C28.0274 18 28.6307 28.4 23 34" stroke="black"
+                                            [style.stroke]="nfcStatciColor" stroke-width="3" stroke-linecap="round" />
+                                        <path d="M28 10C34.2843 16.1905 35.0384 29.0667 28 36" stroke="black"
+                                            [style.stroke]="nfcStatciColor" stroke-width="3" stroke-linecap="round" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <p *ngIf="product.action == 1">Active</p>
+                        <p *ngIf="product.action == 0">InActive</p>
+                    </td>
+                    <td (click)="openDetail(product._id)" style="cursor: pointer">
+                        <i class="fas fa-pen"></i>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <pagination-controls class="pagination" [responsive]="true" (pageChange)="pageChanged($event)"
+            previousLabel="Prev" nextLabel="Next"></pagination-controls>
+    </div>
+</div>
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" [fullScreen]="true" color="white" type="ball-circus"
+    [fullScreen]="true">
+    <p style="color: white">Loading...</p>
+</ngx-spinner>

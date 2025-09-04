@@ -1,0 +1,263 @@
+<div class="baseclass ">
+    <div class="row p-4">
+        <div class="col-lg-6 col-md-6 col-sm-5 col-10">
+            <h2 class="h2" *ngIf="Editing==false">Add Product</h2>
+            <h2 class="h2" *ngIf="Editing==true">Edit Product</h2>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-1 text-end"></div>
+        <div class="col-lg-2 col-md-2 col-sm-3 col-2 mb-4 text-end">
+            <button class="btn btn-dark px-4 py-2" (click)="submit()">Done</button>
+        </div>
+    </div>
+    <hr style="border: 2px solid #D6DBE7;">
+    <div class="p-4">
+        <form [formGroup]="productForm">
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">Heading</label>
+                    <input type="text" formControlName="heading" class="form-control">
+                    <div *ngIf="submitted && f['heading'].errors" class="error">
+                        <div *ngIf="f['heading'].errors['required']">Heading is required</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">Card Type</label>
+                    <select class="form-select" #cardType formControlName="cardType"
+                        (click)="onImpersonal(cardType.value)">
+                        <option value="1">Custom Products</option>
+                        <option value="2">Standard Products</option>
+                        <option value="3">Impersonal Products</option>
+                        <option value="4">Personal Products</option>
+                    </select>
+                    <div *ngIf="submitted && f['cardType'].errors" class="error">
+                        <div *ngIf="f['cardType'].errors['required']">Card Type is required</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- <div class="row">
+                <div class="col-sm-12 mb-3">
+                    <label class="form-label">Description</label>
+                    <input type="text" formControlName="description" class="form-control">
+                    <div *ngIf="submitted && f['description'].errors" class="error">
+                        <div *ngIf="f['description'].errors['required']">Description is required</div>
+                    </div>
+                </div>
+            </div> -->
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">Discount Price (%)</label>
+                    <input type="number" formControlName="discountPrice" class="form-control" maxlength="100">
+                    <div *ngIf="submitted && f['discountPrice'].errors" class="error">
+                        <div *ngIf="f['discountPrice'].errors['required']">Discount Price is required</div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">Action</label>
+                    <select class="form-select" formControlName="action">
+                        <option value="1">Active</option>
+                        <option value="0">Inactive</option>
+                    </select>
+                    <div *ngIf="submitted && f['action'].errors" class="error">
+                        <div *ngIf="f['action'].errors['required']">Action is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-4 mb-3">
+                    <label class="form-label">Price in Euro</label>
+                    <input type="number" formControlName="price" class="form-control">
+                    <div *ngIf="submitted && f['price'].errors" class="error">
+                        <div *ngIf="f['price'].errors['required']">Euro Price is required</div>
+                    </div>
+                </div>
+                <div class="col-sm-4 mb-3">
+                    <label class="form-label">Price in PLN</label>
+                    <input type="number" formControlName="plnPrice" class="form-control">
+                    <div *ngIf="submitted && f['plnPrice'].errors" class="error">
+                        <div *ngIf="f['plnPrice'].errors['required']">PLN Price is required</div>
+                    </div>
+                </div>
+                <div class="col-sm-4 mb-3">
+                    <label class="form-label">Price in USD</label>
+                    <input type="number" formControlName="usdPrice" class="form-control">
+                    <div *ngIf="submitted && f['usdPrice'].errors" class="error">
+                        <div *ngIf="f['usdPrice'].errors['required']">USD Price is required</div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="p-3">
+        <div class="ms-5 my-4" style="font-family: 'Lexend';
+        font-size: 20px;
+        font-weight: 500;
+        text-align: left;">Customize the card Design</div>
+        <div class="box">
+            <div class="row justify-content-evenly" style="margin: 2px;">
+                <div class="col-lg-3 col-md-5 col-sm-6 col-12 text-center my-5"
+                    *ngIf="ImpersonalCheck == true && StandardCheck == true ">
+                    <div class="fs-6 mb-4"><b>Name</b></div>
+                    <div style="color:#868F96;font-size: 11px;">Position</div>
+                    <div class="smallBox">
+                        <div class="py-2 box-class">
+                            <input class="form-check-input mx-3" [checked]="name == 'topLeft'" type="radio"
+                                name="flexRadioDefault" (click)="changeNamePosition('topLeft')" id="flexRadioDefault1">
+                            <input class="form-check-input mx-3" [checked]="name == 'topCenter'" type="radio"
+                                name="flexRadioDefault" (click)="changeNamePosition('topCenter')"
+                                id="flexRadioDefault1">
+                            <input class="form-check-input mx-3" [checked]="name == 'topRight'" type="radio"
+                                name="flexRadioDefault" (click)="changeNamePosition('topRight')" id="flexRadioDefault1">
+                        </div>
+                        <div class="py-2 box-class">
+                            <input class="form-check-input mx-3" [checked]="name == 'midLeft'" type="radio"
+                                name="flexRadioDefault" (click)="changeNamePosition('midLeft')" id="flexRadioDefault1">
+                            <input class="form-check-input mx-3" [checked]="name == 'midCenter'" type="radio"
+                                name="flexRadioDefault" (click)="changeNamePosition('midCenter')"
+                                id="flexRadioDefault1">
+                            <input class="form-check-input mx-3" [checked]="name == 'midRight'" type="radio"
+                                name="flexRadioDefault" (click)="changeNamePosition('midRight')" id="flexRadioDefault1">
+                        </div>
+                        <div class="py-2 box-class">
+                            <input class="form-check-input mx-3" [checked]="name == 'bottomLeft'" type="radio"
+                                name="flexRadioDefault" (click)="changeNamePosition('bottomLeft')"
+                                id="flexRadioDefault1">
+                            <input class="form-check-input mx-3" [checked]="name == 'bottomCenter'" type="radio"
+                                name="flexRadioDefault" (click)="changeNamePosition('bottomCenter')"
+                                id="flexRadioDefault1">
+                            <input class="form-check-input mx-3" [checked]="name == 'bottomRight'" type="radio"
+                                name="flexRadioDefault" (click)="changeNamePosition('bottomRight')"
+                                id="flexRadioDefault1">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5 col-sm-6 col-12 text-center my-5">
+                    <div class="fs-6 mb-4"><b>Logo</b></div>
+                    <div style="color:#868F96;font-size: 11px;">Position</div>
+                    <div class="smallBox">
+                        <div class="py-2 box-class">
+                            <input class="form-check-input mx-3" [checked]="logo == 'topLeft'" type="radio"
+                                name="flexRadioDefault2" (click)="changeLogoPosition('topLeft')" id="flexRadioDefault2">
+                            <input class="form-check-input mx-3" [checked]="logo == 'topCenter'" type="radio"
+                                name="flexRadioDefault2" (click)="changeLogoPosition('topCenter')"
+                                id="flexRadioDefault2">
+                            <input class="form-check-input mx-3" [checked]="logo == 'topRight'" type="radio"
+                                name="flexRadioDefault2" (click)="changeLogoPosition('topRight')"
+                                id="flexRadioDefault2">
+                        </div>
+                        <div class="py-2 box-class">
+                            <input class="form-check-input mx-3" [checked]="logo == 'midLeft'" type="radio"
+                                name="flexRadioDefault2" (click)="changeLogoPosition('midLeft')" id="flexRadioDefault2">
+                            <input class="form-check-input mx-3" [checked]="logo == 'midCenter'" type="radio"
+                                name="flexRadioDefault2" (click)="changeLogoPosition('midCenter')"
+                                id="flexRadioDefault2">
+                            <input class="form-check-input mx-3" [checked]="logo == 'midRight'" type="radio"
+                                name="flexRadioDefault2" (click)="changeLogoPosition('midRight')"
+                                id="flexRadioDefault2">
+                        </div>
+                        <div class="py-2 box-class">
+                            <input class="form-check-input mx-3" [checked]="logo == 'bottomLeft'" type="radio"
+                                name="flexRadioDefault2" (click)="changeLogoPosition('bottomLeft')"
+                                id="flexRadioDefault2">
+                            <input class="form-check-input mx-3" [checked]="logo == 'bottomCenter'" type="radio"
+                                name="flexRadioDefault2" (click)="changeLogoPosition('bottomCenter')"
+                                id="flexRadioDefault2">
+                            <input class="form-check-input mx-3" [checked]="logo == 'bottomRight'" type="radio"
+                                name="flexRadioDefault2" (click)="changeLogoPosition('bottomRight')"
+                                id="flexRadioDefault2">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5 col-sm-6 col-12 text-center my-5" *ngIf="ImpersonalCheck == true ">
+                    <div class="fs-6 mb-4"><b>Qr Code</b></div>
+                    <div style="color:#868F96;font-size: 11px;">Position</div>
+                    <div class="smallBox">
+                        <div class="py-2 box-class">
+                            <input class="form-check-input mx-3" [checked]="qr == 'topLeft'" type="radio"
+                                name="flexRadioDefault3" (click)="changeQrPosition('topLeft')" id="flexRadioDefault3">
+                            <input class="form-check-input mx-3" [checked]="qr == 'topCenter'" type="radio"
+                                name="flexRadioDefault3" (click)="changeQrPosition('topCenter')" id="flexRadioDefault3">
+                            <input class="form-check-input mx-3" [checked]="qr == 'topRight'" type="radio"
+                                name="flexRadioDefault3" (click)="changeQrPosition('topRight')" id="flexRadioDefault3">
+                        </div>
+                        <div class="py-2 box-class">
+                            <input class="form-check-input mx-3" [checked]="qr == 'midLeft'" type="radio"
+                                name="flexRadioDefault3" (click)="changeQrPosition('midLeft')" id="flexRadioDefault3">
+                            <input class="form-check-input mx-3" [checked]="qr == 'midCenter'" type="radio"
+                                name="flexRadioDefault3" (click)="changeQrPosition('midCenter')" id="flexRadioDefault3">
+                            <input class="form-check-input mx-3" [checked]="qr == 'midRight'" type="radio"
+                                name="flexRadioDefault3" (click)="changeQrPosition('midRight')" id="flexRadioDefault3">
+                        </div>
+                        <div class="py-2 box-class">
+                            <input class="form-check-input mx-3" [checked]="qr == 'bottomLeft'" type="radio"
+                                name="flexRadioDefault3" (click)="changeQrPosition('bottomLeft')"
+                                id="flexRadioDefault3">
+                            <input class="form-check-input mx-3" [checked]="qr == 'bottomCenter'" type="radio"
+                                name="flexRadioDefault3" (click)="changeQrPosition('bottomCenter')"
+                                id="flexRadioDefault3">
+                            <input class="form-check-input mx-3" [checked]="qr == 'bottomRight'" type="radio"
+                                name="flexRadioDefault3" (click)="changeQrPosition('bottomRight')"
+                                id="flexRadioDefault3">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5 col-sm-6 col-12 text-center my-5">
+                    <div class="fs-6 mb-4"><b>NFC</b></div>
+                    <div style="color:#868F96;font-size: 11px;">Position</div>
+                    <div class="smallBox">
+                        <div class="py-2 box-class">
+                            <input class="form-check-input mx-3" [checked]="nfc == 'topLeft'" type="radio"
+                                name="flexRadioDefault4" (click)="changeNFCPosition('topLeft')" id="flexRadioDefault4">
+                            <input class="form-check-input mx-3" [checked]="nfc == 'topRight'" type="radio"
+                                name="flexRadioDefault4" (click)="changeNFCPosition('topRight')" id="flexRadioDefault4">
+                        </div>
+
+                        <div class="py-2 box-class">
+                            <input class="form-check-input mx-3" [checked]="nfc == 'bottomLeft'" type="radio"
+                                name="flexRadioDefault4" (click)="changeNFCPosition('bottomLeft')"
+                                id="flexRadioDefault4">
+                            <input class="form-check-input mx-3" [checked]="nfc == 'bottomRight'" type="radio"
+                                name="flexRadioDefault4" (click)="changeNFCPosition('bottomRight')"
+                                id="flexRadioDefault4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center mb-5">
+                <div class="col-xl-5 col-lg-6 col-md-6 col-sm-6 col-12" style="text-align: -webkit-center;">
+                    <div class="customCard">
+                        <div *ngIf="ImpersonalCheck==true && StandardCheck == true" class="name"
+                            [ngClass]="{'ImpersonalClass':name == '','name1':name == 'topLeft','name2':name == 'topCenter','name3':name == 'topRight','name4':name == 'midLeft','name5':name == 'midCenter','name6':name == 'midRight','name7':name == 'bottomLeft','name8':name == 'bottomCenter','name9':name == 'bottomRight'}">
+                            Your Name</div>
+                        <div class="logo"
+                            [ngClass]="{'logo1':logo == 'topLeft','logo2':logo == 'topCenter','logo3':logo == 'topRight','logo4':logo == 'midLeft','logo5':logo == 'midCenter','logo6':logo == 'midRight','logo7':logo == 'bottomLeft','logo8':logo == 'bottomCenter','logo9':logo == 'bottomRight'}">
+                            <img src="assets/images/products/stag.png" width="100px" alt="">
+                        </div>
+                        <div class="nfc"
+                            [ngClass]="{'nfc1':nfc == 'topLeft','nfc2':nfc == 'topCenter','nfc3':nfc == 'topRight','nfc4':nfc == 'midLeft','nfc5':nfc == 'midCenter','nfc6':nfc == 'midRight','nfc7':nfc == 'bottomLeft','nfc8':nfc == 'bottomCenter','nfc9':nfc == 'bottomRight'}">
+                            <svg width="30" height="30" viewBox="0 0 46 46" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" style="margin-top:-5px">
+                                <path d="M13 18C15.5 20.5 15.8 25.7 13 28.5" stroke="black"
+                                    [style.stroke]="nfcStatciColor" stroke-width="3" stroke-linecap="round" />
+                                <path d="M18 15C21.7706 18.8095 22.223 26.7333 18 31" stroke="black"
+                                    [style.stroke]="nfcStatciColor" stroke-width="3" stroke-linecap="round" />
+                                <path d="M23 13C28.0274 18 28.6307 28.4 23 34" stroke="black"
+                                    [style.stroke]="nfcStatciColor" stroke-width="3" stroke-linecap="round" />
+                                <path d="M28 10C34.2843 16.1905 35.0384 29.0667 28 36" stroke="black"
+                                    [style.stroke]="nfcStatciColor" stroke-width="3" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div *ngIf="(ImpersonalCheck==true) " class="qr"
+                            [ngClass]="{'ImpersonalClass':qr == '','qr1':qr == 'topLeft','qr2':qr == 'topCenter','qr3':qr == 'topRight','qr4':qr == 'midLeft','qr5':qr == 'midCenter','qr6':qr == 'midRight','qr7':qr == 'bottomLeft','qr8':qr == 'bottomCenter','qr9':qr == 'bottomRight'}"
+                            style="width: 50px;"><img src="assets/images/products/qr.png" width="50px" alt=""></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<ngx-spinner bdColor="rgba(51,51,51,0.8)" size="large" [fullScreen]="true" color="white" type="ball-circus"
+    [fullScreen]="true">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>
